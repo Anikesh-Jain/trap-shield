@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Header, TrapShieldLogo } from './components/Header/Header.jsx';
 import { HeroSection } from './components/Home/HeroSection.jsx';
 import { ScannerCards } from './components/Home/ScannerCards.jsx';
@@ -8,15 +8,16 @@ import { ScannerInput } from './components/ScannerInput/ScannerInput.jsx';
 import { ResultDisplay } from './components/ResultDisplay/ResultDisplay.jsx';
 import { EmptyState } from './components/EmptyState/EmptyState.jsx';
 import { ErrorState } from './components/ErrorState/ErrorState.jsx';
-import { AuthModal } from './components/AuthModal/AuthModal.jsx';
-import { AccountModal } from './components/AccountModal/AccountModal.jsx';
-import { ScanHistory } from './components/ScanHistory/ScanHistory.jsx';
-import { AdminDashboard } from './components/AdminDashboard/AdminDashboard.jsx';
-import { PrivacyModal } from './components/PrivacyModal/PrivacyModal.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { api } from './api/client.js';
 import { analyze, ANALYSIS_TYPES } from './detection/index.js';
 import './App.css';
+
+const AuthModal = lazy(() => import('./components/AuthModal/AuthModal.jsx').then((m) => ({ default: m.AuthModal })));
+const AccountModal = lazy(() => import('./components/AccountModal/AccountModal.jsx').then((m) => ({ default: m.AccountModal })));
+const PrivacyModal = lazy(() => import('./components/PrivacyModal/PrivacyModal.jsx').then((m) => ({ default: m.PrivacyModal })));
+const ScanHistory = lazy(() => import('./components/ScanHistory/ScanHistory.jsx').then((m) => ({ default: m.ScanHistory })));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard/AdminDashboard.jsx').then((m) => ({ default: m.AdminDashboard })));
 
 export default function App() {
   const { isAuthenticated, isAdmin } = useAuth();
@@ -192,8 +193,8 @@ export default function App() {
           input: trimmed,
         });
         detectionResult = res.data;
-      } catch (backendErr) {
-        console.warn('Backend scan unreachable. Executing client-side fallback detection:', backendErr.message);
+      } catch {
+        // Fallback: execute offline client-side detection if backend is unreachable
         detectionResult = analyze({
           type: activeMode,
           input: trimmed,
@@ -345,22 +346,26 @@ export default function App() {
 
           {/* VIEW 3: Scan History (Registered Users) */}
           {currentView === 'history' && (
-            <ScanHistory
-              onOpenScan={handleInspectSavedScan}
-              onNewScan={() => {
-                setCurrentView('scan');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+            <Suspense fallback={<div className="ts-view-loading">Loading archive…</div>}>
+              <ScanHistory
+                onOpenScan={handleInspectSavedScan}
+                onNewScan={() => {
+                  setCurrentView('scan');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </Suspense>
           )}
 
           {/* VIEW 4: Admin Dashboard (Authorized Only) */}
           {currentView === 'admin' && (
             isAdmin ? (
-              <AdminDashboard
-                onClose={() => setCurrentView('home')}
-                onOpenScanReport={handleInspectSavedScan}
-              />
+              <Suspense fallback={<div className="ts-view-loading">Loading console…</div>}>
+                <AdminDashboard
+                  onClose={() => setCurrentView('home')}
+                  onOpenScanReport={handleInspectSavedScan}
+                />
+              </Suspense>
             ) : (
               <div className="admin-access-denied-card">
                 <span className="denied-icon">🛑</span>
@@ -401,23 +406,31 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Modals */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        initialMode={authModalMode}
-      />
+      {/* Lazy-Loaded Modals */}
+      <Suspense fallback={null}>
+        {authModalOpen && (
+          <AuthModal
+            isOpen={authModalOpen}
+            onClose={() => setAuthModalOpen(false)}
+            initialMode={authModalMode}
+          />
+        )}
 
-      <AccountModal
-        isOpen={accountModalOpen}
-        onClose={() => setAccountModalOpen(false)}
-        onOpenAdmin={() => setCurrentView('admin')}
-      />
+        {accountModalOpen && (
+          <AccountModal
+            isOpen={accountModalOpen}
+            onClose={() => setAccountModalOpen(false)}
+            onOpenAdmin={() => setCurrentView('admin')}
+          />
+        )}
 
-      <PrivacyModal
-        isOpen={privacyModalOpen}
-        onClose={() => setPrivacyModalOpen(false)}
-      />
+        {privacyModalOpen && (
+          <PrivacyModal
+            isOpen={privacyModalOpen}
+            onClose={() => setPrivacyModalOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

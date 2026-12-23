@@ -79,24 +79,45 @@ const CARDS = [
 ];
 
 export function ScannerCards({ onSelectScanner }) {
+  const rafRef = React.useRef(null);
+
+  React.useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
   const handlePointerMove = (e) => {
     const card = e.currentTarget;
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    card.style.setProperty('--mouse-x', `${x}px`);
-    card.style.setProperty('--mouse-y', `${y}px`);
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const rx = (((y / rect.height) - 0.5) * -6).toFixed(2);
-      const ry = (((x / rect.width) - 0.5) * 6).toFixed(2);
-      card.style.setProperty('--tilt-x', `${rx}deg`);
-      card.style.setProperty('--tilt-y', `${ry}deg`);
-    }
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+
+      if (!reduceMotion) {
+        const rx = (((y / rect.height) - 0.5) * -6).toFixed(2);
+        const ry = (((x / rect.width) - 0.5) * 6).toFixed(2);
+        card.style.setProperty('--tilt-x', `${rx}deg`);
+        card.style.setProperty('--tilt-y', `${ry}deg`);
+      }
+    });
   };
 
   const handlePointerLeave = (e) => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
     const card = e.currentTarget;
     card.style.setProperty('--tilt-x', '0deg');
     card.style.setProperty('--tilt-y', '0deg');

@@ -1,28 +1,50 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useEffect } from 'react';
 import './HeroSection.css';
 
 export function HeroSection({ onStartScanning, onLearnMore }) {
   const visualRef = useRef(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 });
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handlePointerMove = (e) => {
-    if (!visualRef.current) return;
+    const el = visualRef.current;
+    if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const rect = visualRef.current.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2; // -1 to 1
+    const clientX = e.clientX;
+    const clientY = e.clientY;
 
-    setTilt({
-      rx: (-ny * 7).toFixed(2),
-      ry: (nx * 9).toFixed(2),
-      tx: (nx * 8).toFixed(2),
-      ty: (ny * 6).toFixed(2),
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
+
+      el.style.setProperty('--rx', `${(-ny * 7).toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${(nx * 9).toFixed(2)}deg`);
+      el.style.setProperty('--tx', `${(nx * 8).toFixed(2)}px`);
+      el.style.setProperty('--ty', `${(ny * 6).toFixed(2)}px`);
     });
   };
 
   const handlePointerLeave = () => {
-    setTilt({ rx: 0, ry: 0, tx: 0, ty: 0 });
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    const el = visualRef.current;
+    if (!el) return;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+    el.style.setProperty('--tx', '0px');
+    el.style.setProperty('--ty', '0px');
   };
 
   return (
@@ -93,18 +115,10 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
         ref={visualRef}
         className="ts-hero-visual ts-animate-enter ts-delay-2"
         aria-hidden="true"
-        style={{
-          '--rx': `${tilt.rx}deg`,
-          '--ry': `${tilt.ry}deg`,
-          '--tx': `${tilt.tx}px`,
-          '--ty': `${tilt.ty}px`,
-        }}
       >
-        {/* Gentle moving ambient light behind the shield */}
         <div className="ts-shield-atmosphere" />
         <div className="ts-shield-floor-glow" />
 
-        {/* Flowing Security Pulse Rings */}
         <div className="ts-security-pulse-ring ts-pulse-ring-1" />
         <div className="ts-security-pulse-ring ts-pulse-ring-2" />
 
@@ -117,12 +131,11 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
           >
             <defs>
               <radialGradient id="shieldCoreGlow" cx="50%" cy="45%" r="55%">
-                <stop offset="0%" stopColor="#C6F432" stopOpacity="0.26" />
+                <stop offset="0%" stopColor="#C6F432" stopOpacity="0.28" />
                 <stop offset="60%" stopColor="#C6F432" stopOpacity="0.06" />
                 <stop offset="100%" stopColor="#12110F" stopOpacity="0" />
               </radialGradient>
 
-              {/* 3D Extruded Metallic Rim */}
               <linearGradient id="shieldExtrudeGrad" x1="165" y1="60" x2="365" y2="345" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#5D7317" />
                 <stop offset="50%" stopColor="#2B2E22" />
@@ -135,14 +148,12 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
                 <stop offset="100%" stopColor="#7DA810" />
               </linearGradient>
 
-              {/* Brushed Obsidian Glass Surface */}
               <linearGradient id="shieldBodyGrad" x1="175" y1="55" x2="355" y2="330" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#2E2D26" />
                 <stop offset="48%" stopColor="#191814" />
                 <stop offset="100%" stopColor="#100F0D" />
               </linearGradient>
 
-              {/* Specular Glass Sheen */}
               <linearGradient id="glassSheenGrad" x1="165" y1="65" x2="305" y2="230" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.16" />
                 <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.03" />
@@ -161,20 +172,10 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
                 <stop offset="50%" stopColor="#C6F432" stopOpacity="0.38" />
                 <stop offset="100%" stopColor="#C6F432" stopOpacity="0.05" />
               </linearGradient>
-
-              <filter id="limeGlowFilter" x="-25%" y="-25%" width="150%" height="150%">
-                <feGaussianBlur stdDeviation="6.5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
             </defs>
 
-            {/* Ambient Core */}
             <circle cx="265" cy="195" r="168" fill="url(#shieldCoreGlow)" />
 
-            {/* Back Orbital Arc */}
             <ellipse
               cx="265"
               cy="195"
@@ -186,7 +187,6 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
               strokeDasharray="6 6"
             />
 
-            {/* 3D Depth Extrusion Shadow Plate */}
             <path
               d="M273 58L174 96V188C174 260 216 316 273 344C330 316 372 260 372 188V96L273 58Z"
               fill="url(#shieldExtrudeGrad)"
@@ -195,17 +195,23 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
               strokeLinejoin="round"
             />
 
-            {/* Main Shield Outer Metallic Lime Rim */}
+            {/* Soft outer lime halo without expensive feGaussianBlur */}
+            <path
+              d="M265 50L166 88V180C166 252 208 308 265 336C322 308 364 252 364 180V88L265 50Z"
+              fill="none"
+              stroke="rgba(198, 244, 50, 0.28)"
+              strokeWidth="13"
+              strokeLinejoin="round"
+            />
+
             <path
               d="M265 50L166 88V180C166 252 208 308 265 336C322 308 364 252 364 180V88L265 50Z"
               fill="url(#shieldBodyGrad)"
               stroke="url(#shieldRimGrad)"
               strokeWidth="6.5"
               strokeLinejoin="round"
-              filter="url(#limeGlowFilter)"
             />
 
-            {/* Inner Metallic Bevel & Glass Plate */}
             <path
               d="M265 65L179 98V180C179 244 216 294 265 320C314 294 351 244 351 180V98L265 65Z"
               fill="rgba(18, 17, 15, 0.88)"
@@ -214,13 +220,11 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
               strokeLinejoin="round"
             />
 
-            {/* Specular Glass Reflection Facet */}
             <path
               d="M265 65L179 98V180C179 210 187 238 201 262L332 91L265 65Z"
               fill="url(#glassSheenGrad)"
             />
 
-            {/* Illuminated Circuit / Security Trace Lines */}
             <path
               d="M198 112V178C198 228 226 268 265 292"
               stroke="rgba(198, 244, 50, 0.22)"
@@ -234,7 +238,6 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
               strokeLinecap="round"
             />
 
-            {/* Center 3D Detective / Spy Emblem */}
             <path
               d="M227 168L241 126C243 120 250 117 256 119L265 122L274 119C280 117 287 120 289 126L303 168H227Z"
               fill="url(#shieldRimGrad)"
@@ -248,20 +251,18 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
               fill="url(#shieldRimGrad)"
             />
 
-            {/* Front Sweeping Orbital Ring */}
             <path
               d="M72 226C115 268 228 282 342 248C416 226 462 186 456 154"
               stroke="url(#orbitGrad1)"
               strokeWidth="3.2"
               strokeLinecap="round"
-              filter="url(#limeGlowFilter)"
             />
-            <circle cx="152" cy="259" r="4.5" fill="#E4FF7A" filter="url(#limeGlowFilter)" />
+            <circle cx="152" cy="259" r="7.5" fill="rgba(198, 244, 50, 0.28)" />
+            <circle cx="152" cy="259" r="4.5" fill="#E4FF7A" />
             <circle cx="395" cy="222" r="3" fill="#C6F432" />
           </svg>
         </div>
 
-        {/* Floating Threat Card 1: Suspicious Message */}
         <div className="ts-float-card ts-float-msg">
           <svg viewBox="0 0 24 24" fill="currentColor" className="ts-float-icon">
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
@@ -269,7 +270,6 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
           <span className="ts-float-alert">!</span>
         </div>
 
-        {/* Floating Threat Card 2: Malicious Link */}
         <div className="ts-float-card ts-float-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="ts-float-icon">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
@@ -278,7 +278,6 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
           <span className="ts-float-alert">!</span>
         </div>
 
-        {/* Floating Threat Card 3: Fake Job Offer */}
         <div className="ts-float-card ts-float-job">
           <svg viewBox="0 0 24 24" fill="currentColor" className="ts-float-icon">
             <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />

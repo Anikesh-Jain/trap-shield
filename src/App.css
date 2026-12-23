@@ -9,11 +9,11 @@
   transition: background-color 0.28s ease, color 0.28s ease;
 }
 
-/* Subtle animated background security grid & particle drift */
+/* Subtle animated background security grid & particle drift (GPU-composited transform) */
 .app-shell::before {
   content: '';
   position: fixed;
-  inset: 0;
+  inset: -56px;
   pointer-events: none;
   z-index: 0;
   background-image:
@@ -22,6 +22,7 @@
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  will-change: transform;
   animation: gridDrift 28s linear infinite;
 }
 
@@ -33,12 +34,13 @@
   z-index: 0;
   background-image: radial-gradient(circle at 20% 25%, rgba(198, 244, 50, 0.06) 0%, transparent 40%),
     radial-gradient(circle at 80% 70%, rgba(198, 244, 50, 0.045) 0%, transparent 42%);
+  will-change: transform;
   animation: ambientBackgroundShift 16s ease-in-out infinite alternate;
 }
 
 @keyframes gridDrift {
-  0% { background-position: 0 0; }
-  100% { background-position: 56px 56px; }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(56px, 56px, 0); }
 }
 
 @keyframes ambientBackgroundShift {
@@ -96,6 +98,14 @@
   flex-direction: column;
   justify-content: space-between;
   gap: clamp(0.85rem, 2vh, 1.6rem);
+}
+
+.ts-view-loading {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
 /* Scanner Page Header */
@@ -279,16 +289,17 @@
 .footer-signal-pulse {
   position: absolute;
   top: 0;
-  left: -30%;
+  left: 0;
   width: 32%;
   height: 100%;
   background: linear-gradient(90deg, transparent, var(--accent-lime), transparent);
+  will-change: transform;
   animation: footerSignalFlow 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @keyframes footerSignalFlow {
-  0% { left: -32%; }
-  100% { left: 100%; }
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(420%, 0, 0); }
 }
 
 .footer-right {
