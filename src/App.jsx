@@ -366,6 +366,10 @@ export default function App() {
                     setCurrentView('scan');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
+                  onReturnHome={() => {
+                    setCurrentView('home');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   onOpenScanReport={handleInspectSavedScan}
                 />
               </Suspense>

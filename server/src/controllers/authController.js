@@ -5,6 +5,7 @@
 import { register, login } from '../services/authService.js';
 import { setAuthCookie, clearAuthCookie } from '../utils/token.js';
 import { successResponse } from '../utils/apiResponse.js';
+import { recordSecurityEvent } from '../models/SecurityEvent.js';
 
 export async function handleRegister(req, res, next) {
   try {
@@ -26,6 +27,15 @@ export async function handleLogin(req, res, next) {
     setAuthCookie(res, token);
     return successResponse(res, { user }, 'Login successful', 200);
   } catch (err) {
+    if (err.statusCode === 401 || err.statusCode === 403) {
+      recordSecurityEvent({
+        eventType: 'FAILED_LOGIN',
+        actorEmail: typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : null,
+        endpoint: req.originalUrl,
+        ipAddress: req.ip,
+        details: { errorCode: err.errorCode || 'LOGIN_FAILED' },
+      });
+    }
     return next(err);
   }
 }

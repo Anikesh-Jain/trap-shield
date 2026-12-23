@@ -7,6 +7,7 @@
 import rateLimit from 'express-rate-limit';
 import { env } from '../config/env.js';
 import { errorResponse } from '../utils/apiResponse.js';
+import { recordSecurityEvent } from '../models/SecurityEvent.js';
 
 /**
  * General API rate limiter
@@ -17,6 +18,12 @@ export const generalLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {
+    recordSecurityEvent({
+      eventType: 'RATE_LIMIT_HIT',
+      endpoint: req.originalUrl,
+      ipAddress: req.ip,
+      details: { limiter: 'general', code: 'RATE_LIMIT_EXCEEDED' },
+    });
     return errorResponse(
       res,
       'Too many requests from this IP address. Please try again later.',
@@ -35,6 +42,12 @@ export const scanLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {
+    recordSecurityEvent({
+      eventType: 'RATE_LIMIT_HIT',
+      endpoint: req.originalUrl,
+      ipAddress: req.ip,
+      details: { limiter: 'scan', code: 'SCAN_RATE_LIMIT_EXCEEDED' },
+    });
     return errorResponse(
       res,
       'Scan rate limit exceeded. Please wait a few minutes before submitting additional scans.',
@@ -53,6 +66,13 @@ export const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {
+    recordSecurityEvent({
+      eventType: 'RATE_LIMIT_HIT',
+      actorEmail: typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : null,
+      endpoint: req.originalUrl,
+      ipAddress: req.ip,
+      details: { limiter: 'auth', code: 'AUTH_RATE_LIMIT_EXCEEDED' },
+    });
     return errorResponse(
       res,
       'Too many authentication attempts. Please wait before trying again.',

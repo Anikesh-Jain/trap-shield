@@ -89,14 +89,42 @@ export const api = {
   admin: {
     getStats: () =>
       apiRequest('/admin/stats', { method: 'GET' }),
-    getUsers: ({ page = 1, limit = 20 } = {}) =>
-      apiRequest(`/admin/users?page=${page}&limit=${limit}`, { method: 'GET' }),
+    getUsers: ({ page = 1, limit = 20, search = '', status = '' } = {}) => {
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+      if (search) params.set('search', search);
+      if (status) params.set('status', status);
+      return apiRequest(`/admin/users?${params.toString()}`, { method: 'GET' });
+    },
     getUserScans: (userId) =>
       apiRequest(`/admin/users/${userId}/scans`, { method: 'GET' }),
     updateUserStatus: (userId, isActive) =>
       apiRequest(`/admin/users/${userId}/status`, { method: 'PATCH', body: { isActive } }),
-    getAuditLogs: () =>
-      apiRequest('/admin/audit-logs', { method: 'GET' }),
+    getScans: ({ page = 1, limit = 15, search = '', type = '', riskLevel = '', from = '', to = '' } = {}) => {
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+      if (search) params.set('search', search);
+      if (type) params.set('type', type);
+      if (riskLevel) params.set('riskLevel', riskLevel);
+      if (from) params.set('from', from);
+      if (to) params.set('to', to);
+      return apiRequest(`/admin/scans?${params.toString()}`, { method: 'GET' });
+    },
+    getThreatIntel: () =>
+      apiRequest('/admin/threat-intel', { method: 'GET' }),
+    getSecurityEvents: ({ eventType = '', limit = 50 } = {}) => {
+      const params = new URLSearchParams({ limit: String(limit) });
+      if (eventType) params.set('eventType', eventType);
+      return apiRequest(`/admin/security-events?${params.toString()}`, { method: 'GET' });
+    },
+    getAuditLogs: ({ page = 1, limit = 50, action = '', target = '', from = '', to = '' } = {}) => {
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+      if (action) params.set('action', action);
+      if (target) params.set('target', target);
+      if (from) params.set('from', from);
+      if (to) params.set('to', to);
+      return apiRequest(`/admin/audit-logs?${params.toString()}`, { method: 'GET' });
+    },
+    getSystemHealth: () =>
+      apiRequest('/admin/system-health', { method: 'GET' }),
   },
 
   // Privacy & Transparency

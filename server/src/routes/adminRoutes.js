@@ -1,6 +1,6 @@
 /**
  * TRAPSHIELD Admin Routes
- * 
+ *
  * SERVER-SIDE AUTHORIZATION:
  * Every endpoint requires active user session with role: 'admin'.
  */
@@ -11,7 +11,11 @@ import {
   getUserScans,
   updateUserStatus,
   getPlatformStats,
+  listAllScans,
+  getThreatIntelligence,
+  getSecurityEvents,
   getAuditLogs,
+  getAdminSystemHealth,
 } from '../controllers/adminController.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
@@ -24,7 +28,10 @@ router.get('/users', listUsers);
 router.get('/users/:id/scans', getUserScans);
 router.patch('/users/:id/status', updateUserStatus);
 router.get('/stats', getPlatformStats);
+router.get('/scans', listAllScans);
+router.get('/threat-intel', getThreatIntelligence);
+router.get('/security-events', getSecurityEvents);
 router.get('/audit-logs', getAuditLogs);
+router.get('/system-health', getAdminSystemHealth);
 
 export default router;
-

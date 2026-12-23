@@ -8,6 +8,7 @@ import { verifyToken } from '../utils/token.js';
 import { User } from '../models/User.js';
 import { env } from '../config/env.js';
 import { errorResponse } from '../utils/apiResponse.js';
+import { recordSecurityEvent } from '../models/SecurityEvent.js';
 
 function extractToken(req) {
   // 1. Primary: HTTP-only session cookie
@@ -95,6 +96,13 @@ export const optionalAuth = createAuthMiddleware(true);
  */
 export function requireAdmin(req, res, next) {
   if (!req.user || req.user.role !== 'admin') {
+    recordSecurityEvent({
+      eventType: 'DENIED_ADMIN_ACCESS',
+      actorEmail: req.user?.email || null,
+      endpoint: req.originalUrl,
+      ipAddress: req.ip,
+      details: { role: req.user?.role || 'guest' },
+    });
     return errorResponse(res, 'Administrator access required', 403, 'FORBIDDEN_ADMIN_ONLY');
   }
   return next();
