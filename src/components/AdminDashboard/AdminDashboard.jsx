@@ -102,6 +102,7 @@ function formatUptime(sec) {
 
 export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
   const [activeSection, setActiveSection] = useState('overview');
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [actionMessage, setActionMessage] = useState('');
@@ -330,12 +331,36 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
 
   return (
     <div className="ops-portal-shell">
+      {/* Mobile Drawer Backdrop */}
+      {mobileDrawerOpen && (
+        <div
+          className="ops-drawer-backdrop"
+          onClick={() => setMobileDrawerOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Sidebar Navigation */}
-      <aside className="ops-sidebar" aria-label="Operations Portal Sections">
+      <aside
+        className={`ops-sidebar ${mobileDrawerOpen ? 'is-drawer-open' : ''}`}
+        aria-label="Operations Portal Sections"
+      >
         <div className="ops-sidebar-header">
-          <span className="ops-owner-badge">OWNER PORTAL</span>
-          <h2 className="ops-sidebar-title">TRAPSHIELD Ops</h2>
-          <p className="ops-sidebar-sub">Server-Verified Control</p>
+          <div className="ops-sidebar-header-row">
+            <div>
+              <span className="ops-owner-badge">OWNER PORTAL</span>
+              <h2 className="ops-sidebar-title">TRAPSHIELD Ops</h2>
+              <p className="ops-sidebar-sub">Server-Verified Control</p>
+            </div>
+            <button
+              type="button"
+              className="ops-drawer-close"
+              onClick={() => setMobileDrawerOpen(false)}
+              aria-label="Close sections drawer"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         <nav className="ops-sidebar-nav">
@@ -345,7 +370,10 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
               type="button"
               className={`ops-nav-item accent-${sec.accent} ${activeSection === sec.id ? 'is-active' : ''}`}
               aria-current={activeSection === sec.id ? 'page' : undefined}
-              onClick={() => setActiveSection(sec.id)}
+              onClick={() => {
+                setActiveSection(sec.id);
+                setMobileDrawerOpen(false);
+              }}
             >
               <span className="ops-nav-icon">
                 <SectionIcon id={sec.id} />
@@ -370,13 +398,29 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
       {/* Main Content Area */}
       <div className="ops-main">
         <div className="ops-topbar">
-          <div>
-            <h1 className="ops-section-heading">
-              {SECTIONS.find((s) => s.id === activeSection)?.label}
-            </h1>
-            <p className="ops-section-sub">
-              Owner-only telemetry and governance • All mutations are audit logged
-            </p>
+          <div className="ops-topbar-left">
+            <button
+              type="button"
+              className="ops-drawer-toggle"
+              onClick={() => setMobileDrawerOpen(true)}
+              aria-expanded={mobileDrawerOpen}
+              aria-label="Open operations sections"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+              <span>Sections</span>
+            </button>
+            <div>
+              <h1 className="ops-section-heading">
+                {SECTIONS.find((s) => s.id === activeSection)?.label}
+              </h1>
+              <p className="ops-section-sub">
+                Owner-only telemetry and governance • All mutations are audit logged
+              </p>
+            </div>
           </div>
           <div className="ops-topbar-actions">
             {onReturnHome && (
