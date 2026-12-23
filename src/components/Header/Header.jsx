@@ -118,12 +118,12 @@ export function Header({
 
         <span className="ts-header-divider" aria-hidden="true" />
 
-        {/* Center/Left: Global Navigation (Home + Authorized Admin Portal) */}
+        {/* Middle: Website-Wide Global Navigation */}
         <nav className={`ts-header-nav ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Global">
           <button
             type="button"
-            className={`ts-nav-pill ${currentView !== 'admin' ? 'is-active' : ''}`}
-            aria-current={currentView !== 'admin' ? 'page' : undefined}
+            className={`ts-nav-pill ${currentView === 'home' ? 'is-active' : ''}`}
+            aria-current={currentView === 'home' ? 'page' : undefined}
             onClick={() => handleNavClick('home')}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -132,10 +132,40 @@ export function Header({
             <span>Home</span>
           </button>
 
+          <button
+            type="button"
+            className={`ts-nav-pill ${currentView === 'how-it-works' ? 'is-active' : ''}`}
+            aria-current={currentView === 'how-it-works' ? 'page' : undefined}
+            onClick={() => handleNavClick('how-it-works')}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>How It Works</span>
+          </button>
+
+          <button
+            type="button"
+            className={`ts-nav-pill ${currentView === 'resources' ? 'is-active' : ''}`}
+            aria-current={currentView === 'resources' ? 'page' : undefined}
+            onClick={() => handleNavClick('resources')}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>Resources</span>
+          </button>
+        </nav>
+
+        {/* Right: Theme Switcher, Privacy Policy Icon, Admin Portal (Owner Only), Profile/Auth */}
+        <div className="ts-header-right">
           {isAdmin && (
             <button
               type="button"
-              className={`ts-nav-pill ${currentView === 'admin' ? 'is-active' : ''}`}
+              className={`ts-nav-pill ts-admin-header-pill ${currentView === 'admin' ? 'is-active' : ''}`}
               aria-current={currentView === 'admin' ? 'page' : undefined}
               onClick={() => handleNavClick('admin')}
             >
@@ -146,10 +176,6 @@ export function Header({
               <span>Admin Portal</span>
             </button>
           )}
-        </nav>
-
-        {/* Right: Theme Switcher, Privacy Policy Icon, Profile/Auth */}
-        <div className="ts-header-right">
           {/* Segmented Light / Dark Mode Switch */}
           <div className="ts-theme-switcher" role="group" aria-label="Color Theme">
             <button

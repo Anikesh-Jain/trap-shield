@@ -3,8 +3,9 @@
   display: grid;
   grid-template-columns: 1.06fr 0.94fr;
   align-items: center;
-  gap: clamp(1rem, 2.2vw, 2.25rem);
-  padding: clamp(0.35rem, 1.2vh, 1.25rem) 0;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  padding: clamp(0.65rem, 1.5vh, 1.35rem) 0 clamp(0.95rem, 2vh, 1.5rem);
+  margin-bottom: clamp(0.65rem, 1.5vh, 1.15rem);
   position: relative;
 }
 
@@ -19,7 +20,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.28rem 0.8rem 0.28rem 0.4rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.42rem;
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -28,7 +29,7 @@
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--text-secondary);
-  margin-bottom: clamp(0.45rem, 1.1vh, 0.9rem);
+  margin-bottom: clamp(0.65rem, 1.4vh, 1.05rem);
 }
 
 .ts-hero-badge-icon {
@@ -53,7 +54,7 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.02;
-  margin-bottom: clamp(0.3rem, 0.7vh, 0.55rem);
+  margin-bottom: clamp(0.45rem, 1vh, 0.75rem);
 }
 
 .ts-hero-title-white {
@@ -69,16 +70,16 @@
   font-size: clamp(1.18rem, 2.1vw, 1.72rem);
   font-weight: 700;
   color: var(--text-primary);
-  line-height: 1.22;
-  margin-bottom: clamp(0.35rem, 0.9vh, 0.7rem);
+  line-height: 1.25;
+  margin-bottom: clamp(0.55rem, 1.2vh, 0.9rem);
 }
 
 .ts-hero-desc {
   font-size: clamp(0.88rem, 1.1vw, 0.98rem);
   color: var(--text-secondary);
   max-width: 470px;
-  line-height: 1.5;
-  margin-bottom: clamp(0.75rem, 1.6vh, 1.35rem);
+  line-height: 1.55;
+  margin-bottom: clamp(1rem, 2vh, 1.55rem);
 }
 
 .ts-hero-actions {

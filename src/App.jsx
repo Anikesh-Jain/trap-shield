@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Header, TrapShieldLogo } from './components/Header/Header.jsx';
 import { CitizenDashboard } from './components/CitizenDashboard/CitizenDashboard.jsx';
+import { HowItWorksPage, ResourcesPage } from './components/GlobalPages/GlobalPages.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { api } from './api/client.js';
 import { analyze, ANALYSIS_TYPES } from './detection/index.js';
@@ -101,7 +102,7 @@ export default function App() {
     setValidationError('');
     setAnalysisError(null);
     setCitizenSection('scan');
-    setCurrentView('scan');
+    setCurrentView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -146,7 +147,7 @@ export default function App() {
       [mode]: scan,
     }));
     setCitizenSection('scan');
-    setCurrentView('scan');
+    setCurrentView('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -241,7 +242,7 @@ export default function App() {
       <main className="main-content">
         <div className="content-container">
           {/* CITIZEN DASHBOARD (Overview, Scan Center, History, Report, Awareness, Settings) */}
-          {currentView !== 'admin' && (
+          {currentView === 'home' && (
             <CitizenDashboard
               activeSection={citizenSection}
               onSelectSection={(sec) => {
@@ -269,6 +270,38 @@ export default function App() {
             />
           )}
 
+          {/* GLOBAL PAGE: HOW IT WORKS */}
+          {currentView === 'how-it-works' && (
+            <HowItWorksPage
+              onStartScan={() => {
+                setCitizenSection('scan');
+                setCurrentView('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenResources={() => {
+                setCurrentView('resources');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          )}
+
+          {/* GLOBAL PAGE: RESOURCES */}
+          {currentView === 'resources' && (
+            <ResourcesPage
+              onOpenAwareness={() => {
+                setCitizenSection('awareness');
+                setCurrentView('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenReport={() => {
+                setCitizenSection('report');
+                setCurrentView('home');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onOpenPrivacy={() => setPrivacyModalOpen(true)}
+            />
+          )}
+
           {/* ADMIN OPERATIONS PORTAL (Authorized Only) */}
           {currentView === 'admin' && (
             isAdmin ? (
@@ -276,7 +309,7 @@ export default function App() {
                 <AdminDashboard
                   onClose={() => {
                     setCitizenSection('scan');
-                    setCurrentView('scan');
+                    setCurrentView('home');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   onReturnHome={() => {

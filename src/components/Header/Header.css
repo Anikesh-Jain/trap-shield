@@ -74,6 +74,11 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  margin: 0 auto;
+}
+
+.ts-admin-header-pill {
+  border: 1px solid var(--border-warm);
 }
 
 .ts-nav-pill {
@@ -404,7 +409,8 @@
     padding: 0.6rem 0.95rem;
   }
 
-  .ts-profile-name {
+  .ts-profile-name,
+  .ts-admin-header-pill span {
     display: none;
   }
 }

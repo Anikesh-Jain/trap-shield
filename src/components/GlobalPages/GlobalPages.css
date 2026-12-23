@@ -1,0 +1,166 @@
+.gp-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.gp-hero-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-xl);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-card);
+}
+
+.gp-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-lime-dim);
+  color: var(--accent-lime);
+  border: 1px solid var(--accent-lime-border);
+  margin-bottom: 0.75rem;
+}
+
+.gp-title {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+}
+
+.gp-accent {
+  color: var(--accent-lime);
+}
+
+.gp-lead {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  max-width: 72ch;
+  line-height: 1.6;
+}
+
+.gp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.gp-btn-primary {
+  padding: 0.62rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-lime-btn);
+  color: var(--btn-text-accent);
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-glow-lime);
+  transition: transform 0.18s ease;
+}
+
+.gp-btn-primary:hover {
+  transform: translateY(-1px);
+}
+
+.gp-btn-outline {
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-warm);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.gp-btn-outline:hover {
+  border-color: var(--accent-lime);
+  color: var(--accent-lime);
+}
+
+.gp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.gp-step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-xl);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gp-step-num,
+.gp-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent-lime);
+}
+
+.gp-step-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gp-step-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.gp-card-link {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-lime);
+}
+
+.gp-card-link:hover {
+  text-decoration: underline;
+}
+
+.gp-privacy-strip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--accent-lime);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.gp-strip-title {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.gp-strip-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  max-width: 68ch;
+}
+
+@media (max-width: 900px) {
+  .gp-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
