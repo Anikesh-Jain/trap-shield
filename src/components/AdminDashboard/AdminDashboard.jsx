@@ -127,32 +127,67 @@ export function AdminDashboard({ onClose, onOpenScanReport }) {
       </div>
 
       {/* Admin Navigation Tabs */}
-      <div className="admin-nav-tabs">
+      <div className="admin-nav-tabs" role="tablist">
         <button
-          className={`admin-nav-tab ${activeTab === 'stats' ? 'active' : ''}`}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'stats'}
+          className={`admin-nav-tab tab-stats ${activeTab === 'stats' ? 'active' : ''}`}
           onClick={() => setActiveTab('stats')}
         >
-          📊 Platform Statistics
+          <svg className="admin-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Platform Statistics</span>
         </button>
         <button
-          className={`admin-nav-tab ${activeTab === 'users' ? 'active' : ''}`}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'users'}
+          className={`admin-nav-tab tab-users ${activeTab === 'users' ? 'active' : ''}`}
           onClick={() => setActiveTab('users')}
         >
-          👥 Registered Examiners ({stats?.users?.total ?? '…'})
+          <svg className="admin-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Registered Examiners ({stats?.users?.total ?? '…'})</span>
         </button>
         {selectedUser && (
           <button
-            className={`admin-nav-tab ${activeTab === 'userScans' ? 'active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'userScans'}
+            className={`admin-nav-tab tab-user-scans ${activeTab === 'userScans' ? 'active' : ''}`}
             onClick={() => setActiveTab('userScans')}
           >
-            🔍 Scans for {selectedUser.email.split('@')[0]}
+            <svg className="admin-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <span>Scans for {selectedUser.email.split('@')[0]}</span>
           </button>
         )}
         <button
-          className={`admin-nav-tab ${activeTab === 'audit' ? 'active' : ''}`}
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'audit'}
+          className={`admin-nav-tab tab-audit ${activeTab === 'audit' ? 'active' : ''}`}
           onClick={() => setActiveTab('audit')}
         >
-          📜 Audit Trail
+          <svg className="admin-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            <path d="M12 11h4" />
+            <path d="M12 16h4" />
+            <path d="M8 11h.01" />
+            <path d="M8 16h.01" />
+          </svg>
+          <span>Audit Trail</span>
         </button>
       </div>
 
@@ -176,7 +211,7 @@ export function AdminDashboard({ onClose, onOpenScanReport }) {
           ) : stats ? (
             <>
               <div className="stats-metric-grid">
-                <div className="stat-card">
+                <div className="stat-card stat-users">
                   <span className="stat-card-label">Total Users</span>
                   <span className="stat-card-value">{stats.users.total}</span>
                   <span className="stat-card-sub">
@@ -184,13 +219,13 @@ export function AdminDashboard({ onClose, onOpenScanReport }) {
                   </span>
                 </div>
 
-                <div className="stat-card">
+                <div className="stat-card stat-saved">
                   <span className="stat-card-label">Saved Registered Scans</span>
                   <span className="stat-card-value">{stats.scans.totalSavedRegisteredScans}</span>
                   <span className="stat-card-sub">90-Day Auto-Purge Protected</span>
                 </div>
 
-                <div className="stat-card">
+                <div className="stat-card stat-guest">
                   <span className="stat-card-label">Guest Scans Recorded</span>
                   <span className="stat-card-value">{stats.scans.totalGuestScansLogged}</span>
                   <span className="stat-card-sub">Zero-Retention (Metadata Only)</span>
@@ -335,7 +370,9 @@ export function AdminDashboard({ onClose, onOpenScanReport }) {
               {selectedUserScans.map((s) => (
                 <div key={s.id} className="user-scan-card">
                   <div className="user-scan-card-top">
-                    <span className="history-type-tag">{s.analysisType}</span>
+                    <span className={`history-type-tag type-${(s.analysisType || 'message').toLowerCase()}`}>
+                      {s.analysisType}
+                    </span>
                     <span className="user-scan-date">{new Date(s.createdAt).toLocaleString()}</span>
                     <div className="user-scan-score-badge">
                       <span>Score: <strong>{s.riskScore}</strong></span>
@@ -399,7 +436,9 @@ export function AdminDashboard({ onClose, onOpenScanReport }) {
                       {new Date(log.createdAt).toLocaleString()}
                     </td>
                     <td>
-                      <span className="audit-action-tag">{log.action}</span>
+                      <span className={`audit-action-tag action-${(log.action || '').toLowerCase()}`}>
+                        {log.action}
+                      </span>
                     </td>
                     <td>{log.adminEmail}</td>
                     <td>{log.targetUserEmail || '—'}</td>

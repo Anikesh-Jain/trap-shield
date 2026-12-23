@@ -126,7 +126,9 @@ export function ScanHistory({ onOpenScan, onNewScan }) {
                   onKeyDown={(e) => { if (e.key === 'Enter') onOpenScan(scan); }}
                 >
                   <div className="history-item-col-meta">
-                    <span className="history-type-tag">{scan.analysisType}</span>
+                    <span className={`history-type-tag type-${(scan.analysisType || 'message').toLowerCase()}`}>
+                      {scan.analysisType}
+                    </span>
                     <span className="history-date">
                       {new Date(scan.createdAt).toLocaleDateString(undefined, {
                         year: 'numeric',
