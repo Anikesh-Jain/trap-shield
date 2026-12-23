@@ -229,8 +229,6 @@ export default function App() {
         onNavigate={(view) => {
           setCurrentView(view);
           if (view === 'home') setCitizenSection('overview');
-          if (view === 'scan') setCitizenSection('scan');
-          if (view === 'history') setCitizenSection('history');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onOpenAuth={handleOpenAuth}
@@ -248,10 +246,7 @@ export default function App() {
               activeSection={citizenSection}
               onSelectSection={(sec) => {
                 setCitizenSection(sec);
-                if (sec === 'overview') setCurrentView('home');
-                else if (sec === 'scan') setCurrentView('scan');
-                else if (sec === 'history') setCurrentView('history');
-                else setCurrentView('home');
+                setCurrentView('home');
               }}
               activeMode={activeMode}
               onSelectMode={handleSelectMode}

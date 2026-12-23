@@ -1,13 +1,13 @@
 .scan-history-card {
+  width: 100%;
   background: var(--bg-card);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
-  padding: 1.75rem;
+  padding: 1.6rem;
   box-shadow: var(--shadow-card);
-  margin: 1.25rem auto 2rem;
-  max-width: 980px;
+  margin: 0;
 }
 
 .scan-history-header {

@@ -1,18 +1,17 @@
 .cit-shell {
   width: 100%;
-  max-width: 1200px;
   display: grid;
-  grid-template-columns: 245px minmax(0, 1fr);
+  grid-template-columns: 250px minmax(0, 1fr);
   gap: 1.25rem;
-  margin: 0.5rem 0 1.5rem;
+  margin: 0;
   align-items: start;
 }
 
 /* Stable Left Sidebar */
 .cit-sidebar {
-  width: 245px;
-  min-width: 245px;
-  max-width: 245px;
+  width: 250px;
+  min-width: 250px;
+  max-width: 250px;
   position: sticky;
   top: 5.2rem;
   max-height: calc(100dvh - 6.4rem);

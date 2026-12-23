@@ -80,14 +80,13 @@
 
 .main-content {
   flex: 1;
-  padding: clamp(0.4rem, 1.2vh, 1rem) 1.25rem clamp(0.85rem, 2vh, 1.65rem);
+  width: 100%;
+  padding: 0.65rem 20px 1.5rem;
   display: flex;
-  justify-content: center;
 }
 
 .content-container {
   width: 100%;
-  max-width: 1200px;
   display: flex;
   flex-direction: column;
 }
@@ -110,9 +109,7 @@
 
 /* Scanner Page Header */
 .ts-scanner-workspace {
-  max-width: 980px;
-  margin: 0 auto;
-  padding-top: 1.25rem;
+  width: 100%;
 }
 
 .scanner-page-header {
@@ -222,13 +219,12 @@
   background-color: var(--bg-footer);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  padding: clamp(0.65rem, 1.2vh, 1rem) 1.25rem;
+  padding: 0.85rem 20px;
   margin-top: auto;
 }
 
 .footer-inner {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -336,6 +332,9 @@
     gap: 0.75rem;
   }
   .main-content {
-    padding: 0.5rem 0.9rem 2.25rem;
+    padding: 0.5rem 12px 1.75rem;
+  }
+  .app-footer {
+    padding: 0.85rem 12px;
   }
 }

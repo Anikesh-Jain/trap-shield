@@ -118,12 +118,12 @@ export function Header({
 
         <span className="ts-header-divider" aria-hidden="true" />
 
-        {/* Center: Primary Navigation */}
-        <nav className={`ts-header-nav ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Primary">
+        {/* Center/Left: Global Navigation (Home + Authorized Admin Portal) */}
+        <nav className={`ts-header-nav ${mobileMenuOpen ? 'is-open' : ''}`} aria-label="Global">
           <button
             type="button"
-            className={`ts-nav-pill ${currentView === 'home' ? 'is-active' : ''}`}
-            aria-current={currentView === 'home' ? 'page' : undefined}
+            className={`ts-nav-pill ${currentView !== 'admin' ? 'is-active' : ''}`}
+            aria-current={currentView !== 'admin' ? 'page' : undefined}
             onClick={() => handleNavClick('home')}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -131,35 +131,6 @@ export function Header({
             </svg>
             <span>Home</span>
           </button>
-
-          <button
-            type="button"
-            className={`ts-nav-pill ${currentView === 'scan' ? 'is-active' : ''}`}
-            aria-current={currentView === 'scan' ? 'page' : undefined}
-            onClick={() => handleNavClick('scan')}
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <span>Scan</span>
-          </button>
-
-          {isAuthenticated && (
-            <button
-              type="button"
-              className={`ts-nav-pill ${currentView === 'history' ? 'is-active' : ''}`}
-              aria-current={currentView === 'history' ? 'page' : undefined}
-              onClick={() => handleNavClick('history')}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                <path d="M3 3v5h5" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-              <span>History</span>
-            </button>
-          )}
 
           {isAdmin && (
             <button
@@ -172,7 +143,7 @@ export function Header({
                 <circle cx="12" cy="12" r="3" />
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
               </svg>
-              <span>Admin</span>
+              <span>Admin Portal</span>
             </button>
           )}
         </nav>
@@ -257,14 +228,6 @@ export function Header({
                   >
                     Examiner Profile
                   </button>
-                  <button
-                    type="button"
-                    className="ts-menu-item"
-                    role="menuitem"
-                    onClick={() => { setDropdownOpen(false); handleNavClick('history'); }}
-                  >
-                    Scan History
-                  </button>
                   {isAdmin && (
                     <button
                       type="button"
@@ -272,7 +235,7 @@ export function Header({
                       role="menuitem"
                       onClick={() => { setDropdownOpen(false); handleNavClick('admin'); }}
                     >
-                      Admin Console
+                      Admin Portal
                     </button>
                   )}
                   <button

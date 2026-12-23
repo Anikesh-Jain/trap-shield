@@ -2,22 +2,21 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: clamp(0.45rem, 1vh, 0.85rem) 1.25rem clamp(0.25rem, 0.6vh, 0.45rem);
+  padding: 0.65rem 20px 0.45rem;
   background: linear-gradient(180deg, var(--bg-main) 0%, transparent 100%);
   pointer-events: none;
 }
 
 .ts-header-bar {
   pointer-events: auto;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
   background: var(--bg-header);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-warm);
   border-top-color: var(--border-glass);
   border-radius: var(--radius-xl);
-  padding: clamp(0.38rem, 0.7vh, 0.55rem) 1.1rem;
+  padding: 0.48rem 1.15rem;
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -70,12 +69,11 @@
   flex-shrink: 0;
 }
 
-/* Center Nav */
+/* Global Nav */
 .ts-header-nav {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  margin: 0 auto;
+  gap: 0.4rem;
 }
 
 .ts-nav-pill {

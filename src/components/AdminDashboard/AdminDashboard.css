@@ -1,10 +1,9 @@
 .ops-portal-shell {
   width: 100%;
-  max-width: 1200px;
   display: grid;
   grid-template-columns: 255px minmax(0, 1fr);
   gap: 1.25rem;
-  margin: 1rem 0 2rem;
+  margin: 0;
   min-height: 76vh;
   align-items: start;
 }
