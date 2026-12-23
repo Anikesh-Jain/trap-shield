@@ -27,9 +27,9 @@
 }
 
 .mode-tab-button.active {
-  background: #21201C;
-  border-color: var(--accent-lime);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(198, 244, 50, 0.18);
+  background: var(--active-tab-bg);
+  border-color: var(--active-tab-border);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--accent-lime-dim);
 }
 
 .mode-active-indicator {
@@ -38,7 +38,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background-color: var(--accent-lime);
+  background-color: var(--active-tab-border);
 }
 
 .mode-tab-icon {
@@ -65,9 +65,9 @@
 }
 
 .mode-tab-button.active .mode-tab-icon {
-  background: var(--accent-lime-dim);
-  color: var(--accent-lime);
-  border-color: var(--accent-lime-border);
+  background: var(--bg-card-solid);
+  color: var(--active-tab-text);
+  border-color: var(--active-tab-border);
 }
 
 .mode-tab-info {
@@ -84,6 +84,10 @@
   line-height: 1.25;
 }
 
+.mode-tab-button.active .mode-tab-title {
+  color: var(--active-tab-text);
+}
+
 .mode-tab-subtitle {
   font-size: 0.775rem;
   color: var(--text-muted);
@@ -94,7 +98,8 @@
 }
 
 .mode-tab-button.active .mode-tab-subtitle {
-  color: var(--text-secondary);
+  color: var(--active-tab-text);
+  opacity: 0.85;
 }
 
 @media (max-width: 840px) {

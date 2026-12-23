@@ -122,25 +122,25 @@
 .classification-badge.risk-critical {
   background: var(--risk-critical-bg);
   border: 1px solid var(--risk-critical-border);
-  color: var(--risk-critical);
+  color: var(--risk-critical-text);
 }
 
 .classification-badge.risk-high {
   background: var(--risk-high-bg);
   border: 1px solid var(--risk-high-border);
-  color: var(--risk-high);
+  color: var(--risk-high-text);
 }
 
 .classification-badge.risk-elevated {
   background: var(--risk-elevated-bg);
   border: 1px solid var(--risk-elevated-border);
-  color: var(--risk-elevated);
+  color: var(--risk-elevated-text);
 }
 
 .classification-badge.risk-low {
   background: var(--risk-safe-bg);
   border: 1px solid var(--risk-safe-border);
-  color: var(--risk-safe);
+  color: var(--risk-safe-text);
 }
 
 .badge-icon {

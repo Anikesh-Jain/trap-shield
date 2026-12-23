@@ -34,7 +34,7 @@
 .ts-scanner-card:hover {
   border-color: var(--accent-lime-border);
   background: var(--bg-elevated);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 22px rgba(198, 244, 50, 0.14);
+  box-shadow: var(--shadow-float), 0 0 22px var(--accent-lime-glow);
 }
 
 .ts-scanner-card:active {
@@ -180,7 +180,7 @@
 
 .ts-scanner-card:hover .ts-card-arrow-circle {
   background: var(--accent-lime-btn);
-  color: var(--btn-text-dark);
+  color: var(--btn-text-accent);
   transform: translateX(3px);
 }
 

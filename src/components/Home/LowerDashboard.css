@@ -54,7 +54,7 @@
 
 .ts-feature-tile:hover {
   border-color: var(--border-warm);
-  background: #1A1916;
+  background: var(--bg-elevated);
 }
 
 .ts-feature-icon {
@@ -155,7 +155,7 @@
 }
 
 .ts-recent-row-btn:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--accent-lime-dim);
 }
 
 .ts-recent-type-icon {

@@ -100,7 +100,7 @@
 }
 
 .sample-chip.is-selected {
-  border-color: #FFFFFF;
+  border-color: var(--selected-chip-border);
   box-shadow: var(--preset-glow-hover);
 }
 
@@ -130,7 +130,7 @@
 
 .scanner-textarea {
   width: 100%;
-  background: var(--bg-panel);
+  background: var(--bg-input);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
   padding: 1rem 1.15rem;
@@ -139,7 +139,7 @@
   line-height: 1.6;
   resize: vertical;
   min-height: 92px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.25s ease;
 }
 
 .scanner-textarea:focus {
@@ -223,8 +223,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.68rem 1.5rem;
-  background: var(--accent-lime);
-  color: var(--btn-text-dark);
+  background: var(--accent-lime-btn);
+  color: var(--btn-text-accent);
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-size: 0.9rem;
@@ -236,7 +236,7 @@
 .analyze-button svg {
   width: 16px;
   height: 16px;
-  color: var(--btn-text-dark);
+  color: var(--btn-text-accent);
 }
 
 .analyze-button:hover:not(:disabled) {

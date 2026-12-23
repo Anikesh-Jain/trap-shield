@@ -69,8 +69,8 @@
 .action-step-num {
   width: 22px;
   height: 22px;
-  background: var(--accent-lime);
-  color: var(--btn-text-dark);
+  background: var(--accent-lime-btn);
+  color: var(--btn-text-accent);
   border-radius: 50%;
   font-size: 0.725rem;
   font-weight: 800;

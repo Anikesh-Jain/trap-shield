@@ -110,10 +110,10 @@
 }
 
 .ts-nav-pill.is-active {
-  background-color: var(--accent-lime-btn);
-  color: var(--btn-text-dark);
+  background-color: var(--nav-active-bg);
+  color: var(--nav-active-text);
   font-weight: 700;
-  box-shadow: 0 2px 16px var(--accent-lime-glow);
+  box-shadow: 0 2px 14px var(--accent-lime-glow);
   animation: navPillPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -163,8 +163,8 @@
 }
 
 .ts-theme-btn.is-selected {
-  background: var(--accent-lime-btn);
-  color: var(--btn-text-dark);
+  background: var(--nav-active-bg);
+  color: var(--nav-active-text);
   box-shadow: 0 1px 6px var(--accent-lime-glow);
 }
 
@@ -216,7 +216,7 @@
   height: 32px;
   border-radius: 50%;
   background: var(--accent-lime-btn);
-  color: var(--btn-text-dark);
+  color: var(--btn-text-accent);
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 800;
@@ -345,7 +345,7 @@
   padding: 0.42rem 0.95rem;
   border-radius: var(--radius-pill);
   background: var(--accent-lime-btn);
-  color: var(--btn-text-dark);
+  color: var(--btn-text-accent);
   font-size: 0.825rem;
   font-weight: 700;
   transition: background-color 0.15s ease, transform 0.15s ease;

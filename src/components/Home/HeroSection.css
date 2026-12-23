@@ -94,7 +94,7 @@
   gap: 0.55rem;
   padding: clamp(0.58rem, 1.1vh, 0.78rem) 1.4rem;
   background: var(--accent-lime-btn);
-  color: var(--btn-text-dark);
+  color: var(--btn-text-accent);
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-size: 0.92rem;
@@ -106,7 +106,7 @@
 .ts-hero-btn-primary:hover {
   background: var(--accent-lime-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 28px rgba(198, 244, 50, 0.38);
+  box-shadow: 0 6px 26px var(--accent-lime-glow);
 }
 
 .ts-btn-play-icon {
@@ -208,6 +208,18 @@
 
 .ts-pulse-ring-2 {
   animation-delay: 2.1s;
+}
+
+[data-theme="light"] .ts-shield-atmosphere {
+  background: radial-gradient(circle at 54% 48%, rgba(120, 150, 0, 0.18) 0%, rgba(120, 150, 0, 0.05) 48%, transparent 74%);
+}
+
+[data-theme="light"] .ts-shield-floor-glow {
+  background: radial-gradient(ellipse at center, rgba(120, 150, 0, 0.35) 0%, transparent 72%);
+}
+
+[data-theme="light"] .ts-security-pulse-ring {
+  border-color: rgba(120, 150, 0, 0.34);
 }
 
 @keyframes securityPulseRing {

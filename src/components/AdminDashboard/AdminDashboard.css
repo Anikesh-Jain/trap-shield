@@ -95,9 +95,9 @@
 }
 
 .admin-nav-tab.active {
-  background: var(--accent-lime);
-  color: var(--btn-text-dark);
-  border-color: var(--accent-lime);
+  background: var(--active-tab-bg);
+  color: var(--active-tab-text);
+  border-color: var(--active-tab-border);
   font-weight: 700;
 }
 
@@ -240,7 +240,7 @@
   letter-spacing: 0.05em;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border-warm);
-  background: #141310;
+  background: var(--bg-table-head);
 }
 
 .admin-table td {
@@ -437,8 +437,8 @@
   align-self: flex-start;
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
-  background: var(--accent-lime);
-  color: var(--btn-text-dark);
+  background: var(--accent-lime-btn);
+  color: var(--btn-text-accent);
   font-size: 0.8rem;
   font-weight: 700;
 }

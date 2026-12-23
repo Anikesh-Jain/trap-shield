@@ -1,27 +1,30 @@
 /**
  * TRAPSHIELD — Design Tokens & Global Styles
- * Precision Obsidian & Electric Lime Theme (Dark & Light Modes)
+ * Dark Theme (Preserved) + Dedicated High-Contrast Light Theme
  */
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* BASE COLOURS */
+  /* DARK BASE COLOURS (Unchanged) */
   --bg-main: #12110F;
   --bg-card: rgba(28, 27, 24, 0.76);
   --bg-card-solid: #1C1B18;
   --bg-panel: rgba(22, 21, 18, 0.82);
+  --bg-input: #161512;
   --bg-elevated: rgba(38, 36, 31, 0.88);
   --bg-header: rgba(28, 27, 24, 0.78);
   --bg-footer: rgba(16, 15, 13, 0.88);
+  --bg-table-head: #141310;
+  --bg-row-hover: #1A1916;
 
   --border-warm: #38362F;
   --border-subtle: #2A2822;
   --border-glass: rgba(255, 255, 255, 0.08);
   --grid-line: rgba(198, 244, 50, 0.045);
 
-  /* BRAND ACCENT */
+  /* DARK ACCENTS */
   --accent-lime: #C6F432;
   --accent-lime-btn: #C6F432;
   --accent-lime-hover: #D4F75C;
@@ -29,6 +32,15 @@
   --accent-lime-border: rgba(198, 244, 50, 0.35);
   --accent-lime-glow: rgba(198, 244, 50, 0.24);
   --btn-text-dark: #12110F;
+  --btn-text-accent: #12110F;
+
+  /* ACTIVE TABS (Dark) */
+  --active-tab-bg: #21201C;
+  --active-tab-text: #FFFFFF;
+  --active-tab-border: #C6F432;
+  --nav-active-bg: #C6F432;
+  --nav-active-text: #12110F;
+  --selected-chip-border: #FFFFFF;
 
   /* TEXT */
   --text-primary: #FFFFFF;
@@ -37,18 +49,22 @@
 
   /* RISK SPECTRUM */
   --risk-critical: #FF5A36;
+  --risk-critical-text: #FF5A36;
   --risk-critical-bg: rgba(255, 90, 54, 0.14);
   --risk-critical-border: rgba(255, 90, 54, 0.38);
 
   --risk-high: #FF9F1C;
+  --risk-high-text: #FF9F1C;
   --risk-high-bg: rgba(255, 159, 28, 0.14);
   --risk-high-border: rgba(255, 159, 28, 0.38);
 
   --risk-elevated: #FFD60A;
+  --risk-elevated-text: #FFD60A;
   --risk-elevated-bg: rgba(255, 214, 10, 0.14);
   --risk-elevated-border: rgba(255, 214, 10, 0.38);
 
   --risk-safe: #2EE59D;
+  --risk-safe-text: #2EE59D;
   --risk-safe-bg: rgba(46, 229, 157, 0.14);
   --risk-safe-border: rgba(46, 229, 157, 0.38);
 
@@ -73,38 +89,71 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  /* WARM ALABASTER LIGHT PALETTE (No blue/purple) */
-  --bg-main: #F3F1EA;
-  --bg-card: rgba(255, 254, 250, 0.82);
-  --bg-card-solid: #FFFEFA;
-  --bg-panel: rgba(244, 241, 233, 0.88);
-  --bg-elevated: rgba(255, 255, 255, 0.95);
-  --bg-header: rgba(255, 254, 250, 0.84);
-  --bg-footer: rgba(235, 232, 222, 0.9);
+  /* DEDICATED LIGHT THEME PALETTE */
+  --bg-main: #F5F5EF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #FFFFFF;
+  --bg-panel: #F5F5EF;
+  --bg-input: #F0F0E9;
+  --bg-elevated: #FFFFFF;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-footer: rgba(255, 255, 255, 0.88);
+  --bg-table-head: #F0F0E9;
+  --bg-row-hover: #F0F0E9;
 
-  --border-warm: #D5D0C3;
-  --border-subtle: #E3DFD3;
-  --border-glass: rgba(18, 17, 15, 0.08);
-  --grid-line: rgba(18, 17, 15, 0.045);
+  --border-warm: #D6D5CA;
+  --border-subtle: #E4E3DA;
+  --border-glass: rgba(23, 24, 19, 0.07);
+  --grid-line: rgba(23, 24, 19, 0.04);
 
-  /* BRAND ACCENT (High-contrast olive-lime for text, electric lime for solid buttons) */
-  --accent-lime: #6F9400;
-  --accent-lime-btn: #C6F432;
-  --accent-lime-hover: #D4F75C;
-  --accent-lime-dim: rgba(198, 244, 50, 0.24);
-  --accent-lime-border: rgba(111, 148, 0, 0.38);
-  --accent-lime-glow: rgba(198, 244, 50, 0.32);
-  --btn-text-dark: #12110F;
+  /* LIGHT ACCENTS */
+  --accent-lime: #789600;
+  --accent-lime-btn: #789600;
+  --accent-lime-hover: #657E00;
+  --accent-lime-dim: #E6F5B5;
+  --accent-lime-border: #B4CC66;
+  --accent-lime-glow: rgba(120, 150, 0, 0.2);
+  --btn-text-dark: #FFFFFF;
+  --btn-text-accent: #FFFFFF;
+
+  /* ACTIVE TABS (Light) */
+  --active-tab-bg: #E6F5B5;
+  --active-tab-text: #283500;
+  --active-tab-border: #789600;
+  --nav-active-bg: #E6F5B5;
+  --nav-active-text: #283500;
+  --selected-chip-border: #171813;
 
   /* TEXT */
-  --text-primary: #12110F;
-  --text-secondary: #4D4A42;
-  --text-muted: #767268;
+  --text-primary: #171813;
+  --text-secondary: #55574D;
+  --text-muted: #6C6E63;
+
+  /* HIGH-CONTRAST LIGHT RISK TEXT */
+  --risk-critical: #FF5A36;
+  --risk-critical-text: #B82909;
+  --risk-critical-bg: rgba(255, 90, 54, 0.13);
+  --risk-critical-border: rgba(255, 90, 54, 0.45);
+
+  --risk-high: #FF9F1C;
+  --risk-high-text: #9A5200;
+  --risk-high-bg: rgba(255, 159, 28, 0.15);
+  --risk-high-border: rgba(255, 159, 28, 0.45);
+
+  --risk-elevated: #FFD60A;
+  --risk-elevated-text: #745D00;
+  --risk-elevated-bg: rgba(255, 214, 10, 0.22);
+  --risk-elevated-border: rgba(180, 145, 0, 0.45);
+
+  --risk-safe: #2EE59D;
+  --risk-safe-text: #0C7A4E;
+  --risk-safe-bg: rgba(46, 229, 157, 0.16);
+  --risk-safe-border: rgba(12, 122, 78, 0.35);
 
   /* SHADOWS */
-  --shadow-card: 0 8px 28px rgba(18, 17, 15, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --shadow-glow-lime: 0 4px 18px rgba(140, 180, 0, 0.24);
-  --shadow-float: 0 14px 36px rgba(18, 17, 15, 0.14);
+  --shadow-card: 0 6px 24px rgba(23, 24, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-glow-lime: 0 4px 16px rgba(120, 150, 0, 0.22);
+  --shadow-float: 0 14px 36px rgba(23, 24, 19, 0.14);
 }
 
 *,
@@ -126,7 +175,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: 5.5rem;
   scroll-behavior: smooth;
-  transition: background-color 0.28s ease, color 0.28s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body {
@@ -134,7 +183,7 @@ body {
   background-color: var(--bg-main);
   color: var(--text-primary);
   overflow-x: hidden;
-  transition: background-color 0.28s ease, color 0.28s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 #root {
@@ -171,8 +220,8 @@ a:hover {
 }
 
 ::selection {
-  background: rgba(198, 244, 50, 0.32);
-  color: #12110F;
+  background: rgba(198, 244, 50, 0.35);
+  color: #171813;
 }
 
 :focus-visible {

@@ -148,8 +148,8 @@
   align-self: flex-start;
   padding: 0.45rem 0.95rem;
   border-radius: var(--radius-pill);
-  background: var(--accent-lime);
-  color: var(--btn-text-dark);
+  background: var(--accent-lime-btn);
+  color: var(--btn-text-accent);
   font-size: 0.8rem;
   font-weight: 700;
 }

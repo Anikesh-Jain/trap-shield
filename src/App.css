@@ -144,7 +144,7 @@
 .pill-authenticated {
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--risk-safe);
+  color: var(--risk-safe-text);
   background-color: var(--risk-safe-bg);
   border: 1px solid var(--risk-safe-border);
   padding: 0.32rem 0.75rem;
@@ -170,7 +170,7 @@
 .scan-saved-badge {
   background-color: var(--accent-lime-dim);
   border: 1px solid var(--accent-lime-border);
-  color: var(--accent-lime);
+  color: var(--active-tab-text);
   font-size: 0.82rem;
   font-weight: 600;
   padding: 0.6rem 0.95rem;

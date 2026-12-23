@@ -144,8 +144,8 @@
 .privacy-dismiss-btn {
   padding: 0.58rem 1.35rem;
   border-radius: var(--radius-pill);
-  background: var(--accent-lime);
-  color: var(--btn-text-dark);
+  background: var(--accent-lime-btn);
+  color: var(--btn-text-accent);
   font-family: var(--font-heading);
   font-size: 0.86rem;
   font-weight: 700;
