@@ -123,7 +123,7 @@ function getScanLabel(scan) {
   }
 }
 
-export function LowerDashboard({
+export const LowerDashboard = React.memo(function LowerDashboard({
   recentScans,
   isLoadingScans,
   isAuthenticated,
@@ -231,4 +231,4 @@ export function LowerDashboard({
       </div>
     </section>
   );
-}
+});

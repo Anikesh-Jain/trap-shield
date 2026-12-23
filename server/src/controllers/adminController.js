@@ -18,7 +18,7 @@ import { successResponse, errorResponse } from '../utils/apiResponse.js';
 import mongoose from 'mongoose';
 
 function escapeRegex(str) {
-  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return String(str).slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function buildDateFilter(from, to) {

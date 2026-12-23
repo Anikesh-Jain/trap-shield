@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Header, TrapShieldLogo } from './components/Header/Header.jsx';
 import { CitizenDashboard } from './components/CitizenDashboard/CitizenDashboard.jsx';
-import { HowItWorksPage, ResourcesPage } from './components/GlobalPages/GlobalPages.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { api } from './api/client.js';
 import { analyze, ANALYSIS_TYPES } from './detection/index.js';
@@ -11,6 +10,8 @@ const AuthModal = lazy(() => import('./components/AuthModal/AuthModal.jsx').then
 const AccountModal = lazy(() => import('./components/AccountModal/AccountModal.jsx').then((m) => ({ default: m.AccountModal })));
 const PrivacyModal = lazy(() => import('./components/PrivacyModal/PrivacyModal.jsx').then((m) => ({ default: m.PrivacyModal })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard/AdminDashboard.jsx').then((m) => ({ default: m.AdminDashboard })));
+const HowItWorksPage = lazy(() => import('./components/GlobalPages/GlobalPages.jsx').then((m) => ({ default: m.HowItWorksPage })));
+const ResourcesPage = lazy(() => import('./components/GlobalPages/GlobalPages.jsx').then((m) => ({ default: m.ResourcesPage })));
 
 export default function App() {
   const { isAuthenticated, isAdmin } = useAuth();
@@ -152,6 +153,7 @@ export default function App() {
   };
 
   const handleAnalyze = async () => {
+    if (isLoading) return;
     const trimmed = currentInput.trim();
 
     if (!trimmed) {
@@ -168,6 +170,11 @@ export default function App() {
         default:
           setValidationError('Input cannot be empty.');
       }
+      return;
+    }
+
+    if (trimmed.length > 50000) {
+      setValidationError('Input exceeds the maximum allowed length of 50,000 characters.');
       return;
     }
 
@@ -272,34 +279,38 @@ export default function App() {
 
           {/* GLOBAL PAGE: HOW IT WORKS */}
           {currentView === 'how-it-works' && (
-            <HowItWorksPage
-              onStartScan={() => {
-                setCitizenSection('scan');
-                setCurrentView('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              onOpenResources={() => {
-                setCurrentView('resources');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
+            <Suspense fallback={<div className="ts-view-loading">Loading…</div>}>
+              <HowItWorksPage
+                onStartScan={() => {
+                  setCitizenSection('scan');
+                  setCurrentView('home');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onOpenResources={() => {
+                  setCurrentView('resources');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </Suspense>
           )}
 
           {/* GLOBAL PAGE: RESOURCES */}
           {currentView === 'resources' && (
-            <ResourcesPage
-              onOpenAwareness={() => {
-                setCitizenSection('awareness');
-                setCurrentView('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              onOpenReport={() => {
-                setCitizenSection('report');
-                setCurrentView('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              onOpenPrivacy={() => setPrivacyModalOpen(true)}
-            />
+            <Suspense fallback={<div className="ts-view-loading">Loading…</div>}>
+              <ResourcesPage
+                onOpenAwareness={() => {
+                  setCitizenSection('awareness');
+                  setCurrentView('home');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onOpenReport={() => {
+                  setCitizenSection('report');
+                  setCurrentView('home');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onOpenPrivacy={() => setPrivacyModalOpen(true)}
+              />
+            </Suspense>
           )}
 
           {/* ADMIN OPERATIONS PORTAL (Authorized Only) */}

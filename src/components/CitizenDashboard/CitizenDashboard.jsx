@@ -7,14 +7,14 @@ import { ScannerInput } from '../ScannerInput/ScannerInput.jsx';
 import { ResultDisplay } from '../ResultDisplay/ResultDisplay.jsx';
 import { EmptyState } from '../EmptyState/EmptyState.jsx';
 import { ErrorState } from '../ErrorState/ErrorState.jsx';
-import { AwarenessHub } from './AwarenessHub.jsx';
-import { ScamReportCenter } from './ScamReportCenter.jsx';
 import { api } from '../../api/client.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { ANALYSIS_TYPES } from '../../detection/types.js';
 import './CitizenDashboard.css';
 
 const ScanHistory = lazy(() => import('../ScanHistory/ScanHistory.jsx').then((m) => ({ default: m.ScanHistory })));
+const AwarenessHub = lazy(() => import('./AwarenessHub.jsx').then((m) => ({ default: m.AwarenessHub })));
+const ScamReportCenter = lazy(() => import('./ScamReportCenter.jsx').then((m) => ({ default: m.ScamReportCenter })));
 
 const CITIZEN_SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -132,7 +132,16 @@ export function CitizenDashboard({
     if (activeSection === 'overview' && isAuthenticated) {
       fetchSummary();
     }
-  }, [activeSection, isAuthenticated, fetchSummary, recentScans.length]);
+  }, [activeSection, isAuthenticated, fetchSummary]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [drawerOpen]);
 
   const handleSelectNav = (id) => {
     if (id === 'history' && !isAuthenticated) {
@@ -465,22 +474,26 @@ export function CitizenDashboard({
 
         {/* SECTION 4: REPORT A SCAM */}
         {activeSection === 'report' && (
-          <ScamReportCenter
-            initialCategory={reportDraftCategory}
-            initialContent={reportDraftContent}
-            onOpenAuth={onOpenAuth}
-          />
+          <Suspense fallback={<div className="ts-view-loading">Loading report center…</div>}>
+            <ScamReportCenter
+              initialCategory={reportDraftCategory}
+              initialContent={reportDraftContent}
+              onOpenAuth={onOpenAuth}
+            />
+          </Suspense>
         )}
 
         {/* SECTION 5: AWARENESS HUB */}
         {activeSection === 'awareness' && (
-          <AwarenessHub
-            onOpenScanner={onOpenScannerWithMode}
-            onReportScam={(cat) => {
-              setReportDraftCategory(cat);
-              handleSelectNav('report');
-            }}
-          />
+          <Suspense fallback={<div className="ts-view-loading">Loading awareness hub…</div>}>
+            <AwarenessHub
+              onOpenScanner={onOpenScannerWithMode}
+              onReportScam={(cat) => {
+                setReportDraftCategory(cat);
+                handleSelectNav('report');
+              }}
+            />
+          </Suspense>
         )}
 
         {/* SECTION 6: SETTINGS & PRIVACY */}

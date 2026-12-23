@@ -78,7 +78,7 @@ const CARDS = [
   },
 ];
 
-export function ScannerCards({ onSelectScanner }) {
+export const ScannerCards = React.memo(function ScannerCards({ onSelectScanner }) {
   const rafRef = React.useRef(null);
 
   React.useEffect(() => {
@@ -171,4 +171,4 @@ export function ScannerCards({ onSelectScanner }) {
       ))}
     </section>
   );
-}
+});

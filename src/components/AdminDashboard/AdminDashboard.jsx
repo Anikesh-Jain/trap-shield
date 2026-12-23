@@ -330,6 +330,15 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
     }
   };
 
+  useEffect(() => {
+    if (!mobileDrawerOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileDrawerOpen]);
+
   // Load section data on demand
   useEffect(() => {
     setError('');

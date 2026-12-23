@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import './HeroSection.css';
 
-export function HeroSection({ onStartScanning, onLearnMore }) {
+export const HeroSection = React.memo(function HeroSection({ onStartScanning, onLearnMore }) {
   const visualRef = useRef(null);
   const rafRef = useRef(null);
 
@@ -287,4 +287,4 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
       </div>
     </section>
   );
-}
+});
