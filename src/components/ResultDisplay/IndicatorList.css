@@ -15,7 +15,7 @@
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--brand-cypress-ink);
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -28,8 +28,8 @@
   padding: 0.15rem 0.55rem;
   background: var(--risk-high-bg);
   border: 1px solid var(--risk-high-border);
-  color: var(--risk-high-text);
-  border-radius: 9999px;
+  color: var(--risk-high);
+  border-radius: var(--radius-pill);
 }
 
 .indicators-scoring-note {
@@ -44,17 +44,15 @@
 }
 
 .indicator-card {
-  background: var(--surface-paper);
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
   border-radius: var(--radius-lg);
   padding: 1.15rem 1.25rem;
-  box-shadow: var(--shadow-subtle);
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .indicator-card:hover {
-  border-color: var(--surface-pressed);
-  box-shadow: var(--shadow-card);
+  border-color: #4D4A41;
 }
 
 .indicator-card.severity-critical {
@@ -64,10 +62,10 @@
   border-left: 3.5px solid var(--risk-high);
 }
 .indicator-card.severity-medium {
-  border-left: 3.5px solid var(--risk-medium);
+  border-left: 3.5px solid var(--risk-elevated);
 }
 .indicator-card.severity-low {
-  border-left: 3.5px solid var(--risk-low);
+  border-left: 3.5px solid var(--risk-safe);
 }
 
 .indicator-card-top {
@@ -96,32 +94,32 @@
 
 .severity-badge.sev-critical {
   background: var(--risk-critical-bg);
-  color: var(--risk-critical-text);
+  color: var(--risk-critical);
   border: 1px solid var(--risk-critical-border);
 }
 .severity-badge.sev-high {
   background: var(--risk-high-bg);
-  color: var(--risk-high-text);
+  color: var(--risk-high);
   border: 1px solid var(--risk-high-border);
 }
 .severity-badge.sev-medium {
-  background: var(--risk-medium-bg);
-  color: var(--risk-medium-text);
-  border: 1px solid var(--risk-medium-border);
+  background: var(--risk-elevated-bg);
+  color: var(--risk-elevated);
+  border: 1px solid var(--risk-elevated-border);
 }
 .severity-badge.sev-low {
-  background: var(--risk-low-bg);
-  color: var(--risk-low-text);
-  border: 1px solid var(--risk-low-border);
+  background: var(--risk-safe-bg);
+  color: var(--risk-safe);
+  border: 1px solid var(--risk-safe-border);
 }
 
 .category-pill {
   font-size: 0.725rem;
   color: var(--text-secondary);
-  background: var(--surface-parchment);
+  background: var(--bg-panel);
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--surface-fold);
+  border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);
 }
 
@@ -129,18 +127,18 @@
   font-size: 0.775rem;
   font-weight: 700;
   font-family: var(--font-mono);
-  color: var(--brand-verdigris);
-  background: var(--brand-verdigris-mist);
-  border: 1px solid rgba(42, 127, 119, 0.25);
+  color: var(--accent-lime);
+  background: var(--accent-lime-dim);
+  border: 1px solid var(--accent-lime-border);
   padding: 0.2rem 0.55rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
 }
 
 .indicator-name {
   font-family: var(--font-heading);
   font-size: 0.975rem;
   font-weight: 700;
-  color: var(--brand-cypress-ink);
+  color: var(--text-primary);
   margin-bottom: 0.3rem;
 }
 
@@ -157,7 +155,7 @@
   gap: 0.55rem;
   flex-wrap: wrap;
   padding-top: 0.55rem;
-  border-top: 1px solid var(--surface-fold);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .evidence-inline-label {
@@ -179,9 +177,9 @@
 .evidence-snippet-chip {
   font-family: var(--font-mono);
   font-size: 0.775rem;
-  color: var(--brand-cypress-ink);
-  background: var(--surface-parchment);
-  border: 1px solid var(--surface-fold);
+  color: var(--text-primary);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-warm);
   padding: 0.25rem 0.55rem;
   border-radius: var(--radius-sm);
   word-break: break-all;
@@ -192,8 +190,8 @@
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;
-  background: var(--risk-low-bg);
-  border: 1px solid var(--risk-low-border);
+  background: var(--risk-safe-bg);
+  border: 1px solid var(--risk-safe-border);
   border-radius: var(--radius-xl);
   padding: 1.5rem 1.75rem;
   margin-bottom: 1.75rem;
@@ -203,13 +201,13 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #FFFFFF;
-  color: var(--risk-low);
+  background: var(--bg-card);
+  color: var(--risk-safe);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid var(--risk-low-border);
+  border: 1px solid var(--risk-safe-border);
 }
 
 .indicators-empty-icon svg {
@@ -221,7 +219,7 @@
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--risk-low-text);
+  color: var(--risk-safe);
   margin-bottom: 0.3rem;
 }
 
@@ -236,12 +234,12 @@
   font-size: 0.775rem;
   color: var(--text-secondary);
   line-height: 1.5;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid var(--risk-low-border);
+  background: rgba(18, 17, 15, 0.55);
+  border: 1px solid var(--risk-safe-border);
   border-radius: var(--radius-md);
   padding: 0.65rem 0.85rem;
 }
 
 .unverified-advisory strong {
-  color: var(--risk-low-text);
+  color: var(--risk-safe);
 }

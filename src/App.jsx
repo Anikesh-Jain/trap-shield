@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
-import { Header } from './components/Header/Header.jsx';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Header, TrapShieldLogo } from './components/Header/Header.jsx';
+import { HeroSection } from './components/Home/HeroSection.jsx';
+import { ScannerCards } from './components/Home/ScannerCards.jsx';
+import { LowerDashboard } from './components/Home/LowerDashboard.jsx';
 import { ModeSelector } from './components/ModeSelector/ModeSelector.jsx';
 import { ScannerInput } from './components/ScannerInput/ScannerInput.jsx';
 import { ResultDisplay } from './components/ResultDisplay/ResultDisplay.jsx';
@@ -16,10 +19,10 @@ import { analyze, ANALYSIS_TYPES } from './detection/index.js';
 import './App.css';
 
 export default function App() {
-  const { user, isAuthenticated, isAdmin } = useAuth();
+  const { isAuthenticated, isAdmin } = useAuth();
 
-  // Navigation & View State
-  const [currentView, setCurrentView] = useState('scanner'); // 'scanner' | 'history' | 'admin'
+  // Navigation & View State: 'home' | 'scan' | 'history' | 'admin'
+  const [currentView, setCurrentView] = useState('home');
 
   // Scanner State
   const [activeMode, setActiveMode] = useState(ANALYSIS_TYPES.MESSAGE);
@@ -37,11 +40,38 @@ export default function App() {
   const [validationError, setValidationError] = useState('');
   const [analysisError, setAnalysisError] = useState(null);
 
+  // Recent Scans (real user data from API when authenticated, or real current-session scans for guests)
+  const [recentScans, setRecentScans] = useState([]);
+  const [isLoadingRecent, setIsLoadingRecent] = useState(false);
+
   // Modals State
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState('login');
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+
+  const fetchRecentScans = useCallback(async () => {
+    if (!isAuthenticated) {
+      return;
+    }
+    setIsLoadingRecent(true);
+    try {
+      const res = await api.scan.getHistory({ page: 1, limit: 3 });
+      setRecentScans(res?.data?.scans || []);
+    } catch {
+      // Keep existing state if request fails
+    } finally {
+      setIsLoadingRecent(false);
+    }
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchRecentScans();
+    } else {
+      setRecentScans([]);
+    }
+  }, [isAuthenticated, fetchRecentScans]);
 
   const currentInput = inputMap[activeMode] || '';
   const currentResult = resultMap[activeMode];
@@ -50,6 +80,14 @@ export default function App() {
     setActiveMode(newMode);
     setValidationError('');
     setAnalysisError(null);
+  };
+
+  const handleOpenScannerWithMode = (mode) => {
+    setActiveMode(mode);
+    setValidationError('');
+    setAnalysisError(null);
+    setCurrentView('scan');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleInputChange = (text) => {
@@ -92,13 +130,13 @@ export default function App() {
       ...prev,
       [mode]: scan,
     }));
-    setCurrentView('scanner');
+    setCurrentView('scan');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleAnalyze = async () => {
     const trimmed = currentInput.trim();
 
-    // 1. Validation Checks
     if (!trimmed) {
       switch (activeMode) {
         case ANALYSIS_TYPES.MESSAGE:
@@ -123,7 +161,6 @@ export default function App() {
       }
     }
 
-    // 2. Perform Analysis via Backend (or offline fallback)
     setValidationError('');
     setAnalysisError(null);
     setIsLoading(true);
@@ -131,14 +168,12 @@ export default function App() {
     try {
       let detectionResult;
       try {
-        // Primary: Dispatches to backend API (credentials: 'include' auto-attaches session cookie)
         const res = await api.scan.execute({
           type: activeMode,
           input: trimmed,
         });
         detectionResult = res.data;
       } catch (backendErr) {
-        // Fallback: If backend is offline or network fails, run pure offline client detection
         console.warn('Backend scan unreachable. Executing client-side fallback detection:', backendErr.message);
         detectionResult = analyze({
           type: activeMode,
@@ -150,6 +185,20 @@ export default function App() {
         ...prev,
         [activeMode]: detectionResult,
       }));
+
+      if (isAuthenticated) {
+        fetchRecentScans();
+      } else {
+        // Real in-memory session scan entry for unauthenticated guest
+        setRecentScans((prev) => [
+          {
+            ...detectionResult,
+            submittedContent: trimmed,
+            createdAt: detectionResult.timestamp || new Date().toISOString(),
+          },
+          ...prev,
+        ].slice(0, 3));
+      }
     } catch (err) {
       setAnalysisError(err);
     } finally {
@@ -161,7 +210,10 @@ export default function App() {
     <div className="app-shell">
       <Header
         currentView={currentView}
-        onNavigate={setCurrentView}
+        onNavigate={(view) => {
+          setCurrentView(view);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
         onOpenAuth={handleOpenAuth}
         onOpenAccount={() => setAccountModalOpen(true)}
         onOpenPrivacy={() => setPrivacyModalOpen(true)}
@@ -169,62 +221,71 @@ export default function App() {
 
       <main className="main-content">
         <div className="content-container">
-          {/* VIEW 1: Scan History (Registered Users) */}
-          {currentView === 'history' && (
-            <ScanHistory
-              onOpenScan={handleInspectSavedScan}
-              onNewScan={() => setCurrentView('scanner')}
-            />
-          )}
-
-          {/* VIEW 2: Admin Dashboard (Authorized Only) */}
-          {currentView === 'admin' && (
-            isAdmin ? (
-              <AdminDashboard
-                onClose={() => setCurrentView('scanner')}
-                onOpenScanReport={handleInspectSavedScan}
+          {/* VIEW 1: Home Dashboard (Reference Layout) */}
+          {currentView === 'home' && (
+            <div className="ts-home-stack">
+              <HeroSection
+                onStartScanning={() => {
+                  setCurrentView('scan');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onLearnMore={() => setPrivacyModalOpen(true)}
               />
-            ) : (
-              <div className="admin-access-denied-card">
-                <span className="denied-icon">🛑</span>
-                <h2>Administrator Access Required</h2>
-                <p>You do not possess the required credentials to access the administrative console.</p>
-                <button className="scan-history-btn-primary" onClick={() => setCurrentView('scanner')}>
-                  Return to Scanner
-                </button>
-              </div>
-            )
+
+              <ScannerCards onSelectScanner={handleOpenScannerWithMode} />
+
+              <LowerDashboard
+                recentScans={recentScans}
+                isLoadingScans={isLoadingRecent}
+                isAuthenticated={isAuthenticated}
+                onViewAll={() => {
+                  if (isAuthenticated) {
+                    setCurrentView('history');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else {
+                    handleOpenAuth('login');
+                  }
+                }}
+                onOpenScan={handleInspectSavedScan}
+                onStartScanning={() => {
+                  setCurrentView('scan');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onOpenAuth={handleOpenAuth}
+              />
+            </div>
           )}
 
-          {/* VIEW 3: Standard Scanner */}
-          {currentView === 'scanner' && (
-            <>
-              {/* Hero Banner */}
-              <section className="hero-banner">
-                <h1 className="hero-heading">Detect the Trap Before You Fall for It.</h1>
-                <p className="hero-lead">
-                  Analyze suspicious messages, links, and job offers with explainable threat detection.
-                </p>
+          {/* VIEW 2: Interactive Scanner */}
+          {currentView === 'scan' && (
+            <div className="ts-scanner-workspace">
+              <section className="scanner-page-header">
+                <div>
+                  <h1 className="scanner-page-title">
+                    Threat <span className="ts-text-lime">Scanner</span>
+                  </h1>
+                  <p className="scanner-page-lead">
+                    Inspect suspicious messages, URLs, and recruitment offers with deterministic offline heuristics.
+                  </p>
+                </div>
                 <div className="retention-pill-indicator">
                   {isAuthenticated ? (
                     <span className="pill-authenticated">
-                      ● Active Examiner Session • Scans Saved to Personal Archive (90-Day Retention)
+                      ● Active Examiner Session • 90-Day Archive
                     </span>
                   ) : (
                     <span className="pill-guest">
-                      🔒 Guest Examiner Mode • Zero Data Retention Guaranteed
+                      🔒 Guest Mode • Zero Data Retention
                     </span>
                   )}
                 </div>
               </section>
 
-              {/* Mode Selector Tabs */}
               <ModeSelector
                 activeMode={activeMode}
                 onSelectMode={handleSelectMode}
               />
 
-              {/* Scanner Input Panel */}
               <ScannerInput
                 mode={activeMode}
                 value={currentInput}
@@ -235,7 +296,6 @@ export default function App() {
                 validationError={validationError}
               />
 
-              {/* Error Banner */}
               {analysisError && (
                 <ErrorState
                   error={analysisError}
@@ -243,7 +303,6 @@ export default function App() {
                 />
               )}
 
-              {/* Output Display or Empty State */}
               {currentResult ? (
                 <div className="result-wrapper-with-badge">
                   {currentResult.savedScanId ? (
@@ -260,7 +319,37 @@ export default function App() {
               ) : (
                 <EmptyState mode={activeMode} />
               )}
-            </>
+            </div>
+          )}
+
+          {/* VIEW 3: Scan History (Registered Users) */}
+          {currentView === 'history' && (
+            <ScanHistory
+              onOpenScan={handleInspectSavedScan}
+              onNewScan={() => {
+                setCurrentView('scan');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          )}
+
+          {/* VIEW 4: Admin Dashboard (Authorized Only) */}
+          {currentView === 'admin' && (
+            isAdmin ? (
+              <AdminDashboard
+                onClose={() => setCurrentView('home')}
+                onOpenScanReport={handleInspectSavedScan}
+              />
+            ) : (
+              <div className="admin-access-denied-card">
+                <span className="denied-icon">🛑</span>
+                <h2>Administrator Access Required</h2>
+                <p>You do not possess the required credentials to access the administrative console.</p>
+                <button className="scan-history-btn-primary" onClick={() => setCurrentView('home')}>
+                  Return to Home
+                </button>
+              </div>
+            )
           )}
         </div>
       </main>
@@ -268,12 +357,35 @@ export default function App() {
       <footer className="app-footer">
         <div className="footer-inner">
           <div className="footer-left">
-            <span className="footer-brand">TRAPSHIELD • Forensic Cybersecurity Defense Framework</span>
-            <span className="footer-tagline">100% Offline Structural &amp; Heuristic Rule Analysis</span>
+            <TrapShieldLogo className="footer-logo-svg" />
+            <span className="footer-brand">
+              Stay Alert. Stay Safe. With <strong className="footer-brand-lime">TRAPSHIELD.</strong>
+            </span>
           </div>
+
+          <div className="footer-wave" aria-hidden="true">
+            <svg viewBox="0 0 420 26" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="footerWaveGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#C6F432" stopOpacity="0" />
+                  <stop offset="25%" stopColor="#C6F432" stopOpacity="0.45" />
+                  <stop offset="65%" stopColor="#C6F432" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#C6F432" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 13 C 90 4, 150 22, 220 13 C 290 4, 340 20, 420 13"
+                stroke="url(#footerWaveGrad)"
+                strokeWidth="1.5"
+                fill="none"
+              />
+            </svg>
+          </div>
+
           <div className="footer-right">
-            <button className="footer-privacy-btn" onClick={() => setPrivacyModalOpen(true)}>
-              Privacy Policy &amp; Data Retention
+            <span className="footer-tagline">A Safer Internet. Together.</span>
+            <button type="button" className="footer-privacy-btn" onClick={() => setPrivacyModalOpen(true)}>
+              Privacy Policy
             </button>
           </div>
         </div>

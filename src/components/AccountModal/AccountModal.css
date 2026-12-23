@@ -1,189 +1,176 @@
-/**
- * TRAPSHIELD Account Modal Styles
- * Direction: EVIDENCE ROOM
- */
-
 .account-modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 34, 31, 0.45);
-  backdrop-filter: blur(3px);
+  background: rgba(10, 10, 8, 0.78);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
-  z-index: 1000;
-  animation: fadeIn 0.15s ease-out;
+  padding: 1rem;
+  z-index: 500;
 }
 
 .account-modal-card {
-  position: relative;
   width: 100%;
-  max-width: 440px;
-  background-color: var(--surface-paper);
-  border: 1px solid var(--surface-fold);
-  border-radius: var(--radius-lg);
+  max-width: 460px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-xl);
+  padding: 1.85rem;
   box-shadow: var(--shadow-float);
-  padding: 2.25rem 2rem 1.75rem;
+  position: relative;
 }
 
 .account-modal-close {
   position: absolute;
-  top: 1.15rem;
-  right: 1.15rem;
+  top: 1rem;
+  right: 1rem;
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-muted);
-  font-size: 1rem;
-  transition: all 0.15s ease;
 }
 
 .account-modal-close:hover {
-  background-color: var(--surface-parchment);
   color: var(--text-primary);
+  border-color: var(--accent-lime-border);
 }
 
 .account-modal-header {
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .account-avatar-seal {
-  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 0.75rem;
+  border-radius: 16px;
+  background: var(--accent-lime-dim);
+  border: 1px solid var(--accent-lime-border);
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--surface-bone);
-  border: 1px solid var(--surface-fold);
   font-size: 1.5rem;
-  margin-bottom: 0.75rem;
 }
 
 .account-modal-title {
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--brand-cypress-ink);
-  margin-bottom: 0.25rem;
+  font-size: 1.3rem;
+  color: var(--text-primary);
 }
 
 .account-modal-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  font-family: var(--font-mono);
-  margin-bottom: 0.65rem;
+  margin: 0.25rem 0 0.6rem;
 }
 
 .account-role-pill {
   display: inline-block;
-  font-size: 0.75rem;
+  padding: 0.22rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.2rem 0.65rem;
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
 }
 
 .role-admin {
-  background-color: var(--brand-brass-wash);
-  color: #6a4d1b;
-  border: 1px solid var(--brand-brass-seal);
+  background: var(--accent-lime-dim);
+  color: var(--accent-lime);
+  border: 1px solid var(--accent-lime-border);
 }
 
 .role-user {
-  background-color: var(--brand-verdigris-mist);
-  color: var(--brand-deep-cypress);
-  border: 1px solid var(--brand-verdigris);
+  background: var(--bg-panel);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-warm);
 }
 
 .account-details-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.85rem;
-  background-color: var(--surface-bone);
-  border: 1px solid var(--surface-fold);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
   margin-bottom: 1.25rem;
 }
 
 .account-detail-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.85rem;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 
 .account-detail-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
   color: var(--text-muted);
-  font-weight: 500;
 }
 
 .account-detail-value {
-  color: var(--text-primary);
+  font-size: 0.82rem;
   font-weight: 600;
+  color: var(--text-primary);
 }
 
 .account-status-active {
-  color: var(--risk-low);
+  font-size: 0.82rem;
   font-weight: 700;
+  color: var(--risk-safe);
 }
 
 .account-admin-quicklaunch {
-  background-color: var(--brand-brass-wash);
-  border: 1px solid var(--brand-brass-seal);
+  background: var(--accent-lime-dim);
+  border: 1px solid var(--accent-lime-border);
   border-radius: var(--radius-md);
   padding: 0.85rem 1rem;
   margin-bottom: 1.25rem;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 }
 
 .admin-quicklaunch-text {
   font-size: 0.8rem;
-  color: #6a4d1b;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .admin-launch-btn {
-  width: 100%;
-  padding: 0.5rem 0.85rem;
-  background-color: var(--brand-cypress-ink);
-  color: var(--surface-paper);
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  align-self: flex-start;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-lime);
+  color: var(--btn-text-dark);
+  font-size: 0.8rem;
   font-weight: 700;
-  transition: all 0.15s ease;
-}
-
-.admin-launch-btn:hover {
-  background-color: var(--brand-deep-cypress);
 }
 
 .account-modal-footer {
-  border-top: 1px solid var(--surface-fold);
-  padding-top: 1.15rem;
+  display: flex;
+  justify-content: center;
 }
 
 .account-logout-btn {
   width: 100%;
-  padding: 0.7rem 1rem;
-  background-color: var(--surface-bone);
+  padding: 0.68rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--risk-critical-bg);
   border: 1px solid var(--risk-critical-border);
-  color: var(--risk-critical-text);
-  border-radius: var(--radius-md);
-  font-size: 0.88rem;
+  color: var(--risk-critical);
+  font-size: 0.85rem;
   font-weight: 700;
-  transition: all 0.15s ease;
 }
 
 .account-logout-btn:hover {
-  background-color: var(--risk-critical-bg);
+  background: var(--risk-critical);
+  color: #FFFFFF;
 }
-

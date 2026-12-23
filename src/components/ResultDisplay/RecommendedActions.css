@@ -1,6 +1,6 @@
 .recommended-actions-card {
-  background: var(--surface-paper);
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   margin-bottom: 1.75rem;
@@ -17,10 +17,10 @@
 .actions-header-icon {
   width: 34px;
   height: 34px;
-  background: var(--brand-verdigris-mist);
-  border: 1px solid rgba(42, 127, 119, 0.25);
+  background: var(--accent-lime-dim);
+  border: 1px solid var(--accent-lime-border);
   border-radius: var(--radius-md);
-  color: var(--brand-verdigris);
+  color: var(--accent-lime);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,7 +36,7 @@
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--brand-cypress-ink);
+  color: var(--text-primary);
 }
 
 .actions-subtitle {
@@ -56,24 +56,24 @@
   align-items: flex-start;
   gap: 0.75rem;
   padding: 0.75rem 0.95rem;
-  background: var(--surface-parchment);
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   transition: border-color 0.15s ease;
 }
 
 .action-item:hover {
-  border-color: var(--surface-pressed);
+  border-color: var(--border-warm);
 }
 
 .action-step-num {
-  width: 20px;
-  height: 20px;
-  background: var(--brand-cypress-ink);
-  color: #FFFFFF;
+  width: 22px;
+  height: 22px;
+  background: var(--accent-lime);
+  color: var(--btn-text-dark);
   border-radius: 50%;
   font-size: 0.725rem;
-  font-weight: 700;
+  font-weight: 800;
   font-family: var(--font-mono);
   display: flex;
   align-items: center;

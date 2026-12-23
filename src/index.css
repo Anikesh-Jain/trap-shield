@@ -1,51 +1,46 @@
 /**
  * TRAPSHIELD — Design Tokens & Global Styles
- * Direction: EVIDENCE ROOM (Forensic Examiner's Workspace)
+ * Precision Obsidian & Electric Lime Theme
  */
 
 :root {
-  /* BRAND PALETTE */
-  --brand-cypress-ink: #17302C;
-  --brand-deep-cypress: #0F221F;
-  --brand-verdigris: #2A7F77;
-  --brand-verdigris-mist: #DCEBE8;
-  --brand-brass-seal: #B8893B;
-  --brand-brass-wash: #F3E7CF;
+  /* EXACT COLOR PALETTE */
+  --bg-main: #12110F;
+  --bg-card: #1C1B18;
+  --bg-panel: #161512;
+  --bg-elevated: #24221E;
+  --border-warm: #38362F;
+  --border-subtle: #2A2822;
 
-  /* SURFACES */
-  --surface-bone: #F6F3EC;      /* Primary page background */
-  --surface-paper: #FCFAF6;     /* Cards & content surfaces */
-  --surface-parchment: #EFEBE1; /* Secondary surfaces */
-  --surface-fold: #DDD7C9;      /* Borders & dividers */
-  --surface-pressed: #C4BDAC;   /* Subtle structural details */
+  /* BRAND ACCENT */
+  --accent-lime: #C6F432;
+  --accent-lime-hover: #D4F75C;
+  --accent-lime-dim: rgba(198, 244, 50, 0.12);
+  --accent-lime-border: rgba(198, 244, 50, 0.35);
+  --accent-lime-glow: rgba(198, 244, 50, 0.22);
+  --btn-text-dark: #12110F;
+
+  /* TEXT */
+  --text-primary: #FFFFFF;
+  --text-secondary: #BDBAB0;
+  --text-muted: #8A877E;
 
   /* RISK SPECTRUM */
-  --risk-low: #4F8A3C;
-  --risk-low-bg: #E6F0E1;
-  --risk-low-text: #2F5F22;
-  --risk-low-border: #C1DDB7;
+  --risk-critical: #FF5A36;
+  --risk-critical-bg: rgba(255, 90, 54, 0.14);
+  --risk-critical-border: rgba(255, 90, 54, 0.38);
 
-  --risk-medium: #D9A21B;
-  --risk-medium-bg: #FBF0CF;
-  --risk-medium-text: #6F5000;
-  --risk-medium-border: #E8D397;
+  --risk-high: #FF9F1C;
+  --risk-high-bg: rgba(255, 159, 28, 0.14);
+  --risk-high-border: rgba(255, 159, 28, 0.38);
 
-  --risk-high: #D4602A;
-  --risk-high-bg: #FADFD0;
-  --risk-high-text: #8A360C;
-  --risk-high-border: #EEBAA0;
+  --risk-elevated: #FFD60A;
+  --risk-elevated-bg: rgba(255, 214, 10, 0.14);
+  --risk-elevated-border: rgba(255, 214, 10, 0.38);
 
-  --risk-critical: #A4161A;
-  --risk-critical-bg: #F5D5D3;
-  --risk-critical-text: #7A0E12;
-  --risk-critical-border: #E5A3A4;
-
-  /* TEXT COLORS */
-  --text-primary: #1A2220;
-  --text-secondary: #4A5651;
-  --text-muted: #6B7570;
-  --text-link: #2A7F77;
-  --text-link-hover: #1F6760;
+  --risk-safe: #2EE59D;
+  --risk-safe-bg: rgba(46, 229, 157, 0.14);
+  --risk-safe-border: rgba(46, 229, 157, 0.38);
 
   /* TYPOGRAPHY */
   --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -53,15 +48,16 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* RADII */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
 
-  /* SHADOWS — Warm, restrained paper depth */
-  --shadow-subtle: 0 1px 2px rgba(23, 48, 44, 0.04);
-  --shadow-card: 0 2px 6px rgba(23, 48, 44, 0.05), 0 1px 2px rgba(23, 48, 44, 0.03);
-  --shadow-float: 0 8px 20px rgba(23, 48, 44, 0.06), 0 2px 6px rgba(23, 48, 44, 0.03);
+  /* SHADOWS */
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-glow-lime: 0 0 24px rgba(198, 244, 50, 0.25);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.5);
 }
 
 *,
@@ -74,21 +70,23 @@
 
 html {
   min-height: 100%;
-  background-color: var(--surface-bone);
+  background-color: var(--bg-main);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   min-height: 100%;
-  background-color: var(--surface-bone);
+  background-color: var(--bg-main);
   color: var(--text-primary);
+  overflow-x: hidden;
 }
 
 #root {
@@ -101,7 +99,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--text-primary);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 button, input, textarea {
@@ -116,43 +114,41 @@ button {
 }
 
 a {
-  color: var(--text-link);
+  color: var(--accent-lime);
   text-decoration: none;
 }
 
 a:hover {
-  color: var(--text-link-hover);
+  color: var(--accent-lime-hover);
 }
 
 ::selection {
-  background: var(--brand-verdigris-mist);
-  color: var(--brand-deep-cypress);
+  background: rgba(198, 244, 50, 0.28);
+  color: #FFFFFF;
 }
 
-/* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--brand-verdigris);
+  outline: 2px solid var(--accent-lime);
   outline-offset: 2px;
 }
 
-/* Archival scrollbar */
+/* Custom Dark Scrollbar */
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--surface-bone);
+  background: var(--bg-main);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-pressed);
+  background: var(--border-warm);
   border-radius: 4px;
-  border: 2px solid var(--surface-bone);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: #524F45;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
 .evidence-viewer-card {
-  background: var(--surface-paper);
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   margin-bottom: 1.75rem;
@@ -26,8 +26,8 @@
   width: 28px;
   height: 28px;
   border-radius: var(--radius-sm);
-  background: var(--brand-verdigris-mist);
-  color: var(--brand-verdigris);
+  background: var(--accent-lime-dim);
+  color: var(--accent-lime);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,18 +43,18 @@
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--brand-cypress-ink);
+  color: var(--text-primary);
 }
 
 .evidence-count-tag {
   font-size: 0.725rem;
   font-weight: 700;
   font-family: var(--font-mono);
-  color: var(--brand-verdigris);
-  background: var(--brand-verdigris-mist);
-  border: 1px solid rgba(42, 127, 119, 0.25);
+  color: var(--accent-lime);
+  background: var(--accent-lime-dim);
+  border: 1px solid var(--accent-lime-border);
   padding: 0.2rem 0.55rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
 }
 
 .evidence-subtitle {
@@ -75,15 +75,15 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
-  background: var(--surface-parchment);
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 0.65rem 0.85rem;
   transition: border-color 0.15s ease;
 }
 
 .evidence-row:hover {
-  border-color: var(--surface-pressed);
+  border-color: var(--border-warm);
 }
 
 .evidence-row-content {
@@ -96,7 +96,7 @@
 .evidence-code-block {
   font-family: var(--font-mono);
   font-size: 0.825rem;
-  color: var(--brand-cypress-ink);
+  color: var(--text-primary);
   word-break: break-all;
   font-weight: 600;
 }
@@ -110,8 +110,8 @@
 .evidence-source-tag {
   font-size: 0.7rem;
   color: var(--text-secondary);
-  background: var(--surface-bone);
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
   padding: 0.15rem 0.45rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-body);
@@ -121,8 +121,8 @@
   padding: 0.35rem 0.55rem;
   border-radius: var(--radius-sm);
   color: var(--text-muted);
-  background: #FFFFFF;
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
   font-size: 0.75rem;
   transition: all 0.15s ease;
   flex-shrink: 0;
@@ -133,9 +133,8 @@
 }
 
 .copy-evidence-btn:hover {
-  color: var(--brand-cypress-ink);
-  border-color: var(--surface-pressed);
-  background: var(--surface-bone);
+  color: var(--accent-lime);
+  border-color: var(--accent-lime-border);
 }
 
 .copy-evidence-btn svg {
@@ -144,7 +143,7 @@
 }
 
 .copied-label {
-  color: var(--risk-low);
+  color: var(--risk-safe);
   font-weight: 700;
   font-size: 0.725rem;
 }

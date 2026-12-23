@@ -8,21 +8,21 @@ export function ScoreMeter({ score, classification, metadata }) {
       case RISK_LEVELS.CRITICAL:
         return {
           colorClass: 'risk-critical',
-          accentColor: '#A4161A',
+          accentColor: '#FF5A36',
           label: 'CRITICAL RISK',
           icon: '⚠️',
         };
       case RISK_LEVELS.HIGH:
         return {
           colorClass: 'risk-high',
-          accentColor: '#D4602A',
+          accentColor: '#FF9F1C',
           label: 'HIGH RISK',
           icon: '▲',
         };
       case RISK_LEVELS.ELEVATED:
         return {
           colorClass: 'risk-elevated',
-          accentColor: '#D9A21B',
+          accentColor: '#FFD60A',
           label: 'ELEVATED RISK',
           icon: '◆',
         };
@@ -30,7 +30,7 @@ export function ScoreMeter({ score, classification, metadata }) {
       default:
         return {
           colorClass: 'risk-low',
-          accentColor: '#4F8A3C',
+          accentColor: '#2EE59D',
           label: 'NO SUSPICIOUS INDICATORS DETECTED',
           icon: '✓',
         };

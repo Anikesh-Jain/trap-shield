@@ -8,14 +8,13 @@
   border-radius: var(--radius-lg);
   padding: 1.15rem 1.35rem;
   margin-bottom: 1.5rem;
-  box-shadow: var(--shadow-subtle);
 }
 
 .error-icon {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--bg-card);
   color: var(--risk-high);
   border: 1px solid var(--risk-high-border);
   display: flex;
@@ -37,7 +36,7 @@
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--risk-high-text);
+  color: var(--risk-high);
   margin-bottom: 0.2rem;
 }
 
@@ -48,10 +47,10 @@
 
 .error-reset-button {
   padding: 0.5rem 1rem;
-  background: var(--surface-paper);
+  background: var(--bg-card);
   border: 1px solid var(--risk-high-border);
-  color: var(--risk-high-text);
-  border-radius: var(--radius-md);
+  color: var(--risk-high);
+  border-radius: var(--radius-pill);
   font-size: 0.825rem;
   font-weight: 600;
   transition: all 0.15s ease;
@@ -59,7 +58,7 @@
 }
 
 .error-reset-button:hover {
-  background: #FFFFFF;
+  background: var(--bg-elevated);
   border-color: var(--risk-high);
 }
 

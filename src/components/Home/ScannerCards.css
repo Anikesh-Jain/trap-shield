@@ -1,0 +1,163 @@
+.ts-scanner-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.ts-scanner-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-xl);
+  padding: 1.45rem 1.4rem 1.25rem;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.ts-scanner-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 244, 50, 0.55);
+  background: #21201C;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(198, 244, 50, 0.14);
+}
+
+.ts-card-watermark {
+  position: absolute;
+  right: -12px;
+  top: 10px;
+  width: 112px;
+  height: 112px;
+  color: rgba(255, 255, 255, 0.038);
+  transform: rotate(-10deg);
+  pointer-events: none;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.ts-scanner-card:hover .ts-card-watermark {
+  color: rgba(198, 244, 50, 0.065);
+  transform: rotate(-6deg) scale(1.03);
+}
+
+.ts-card-watermark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ts-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.ts-card-icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: rgba(198, 244, 50, 0.15);
+  border: 1px solid rgba(198, 244, 50, 0.22);
+  color: var(--accent-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.ts-scanner-card:hover .ts-card-icon-box {
+  background: rgba(198, 244, 50, 0.22);
+  transform: scale(1.03);
+}
+
+.ts-card-icon-box svg {
+  width: 28px;
+  height: 28px;
+}
+
+.ts-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ts-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ts-card-desc {
+  font-size: 0.855rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.ts-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 1;
+}
+
+.ts-card-action-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-lime);
+}
+
+.ts-card-action-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-card-action-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ts-card-arrow-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 244, 50, 0.35);
+  background: rgba(198, 244, 50, 0.06);
+  color: var(--accent-lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ts-card-arrow-circle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ts-scanner-card:hover .ts-card-arrow-circle {
+  background: var(--accent-lime);
+  color: var(--btn-text-dark);
+  transform: translateX(2px);
+}
+
+@media (max-width: 960px) {
+  .ts-scanner-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

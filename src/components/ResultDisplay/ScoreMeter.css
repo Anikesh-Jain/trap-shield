@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   gap: 2rem;
-  background: var(--surface-paper);
-  border: 1px solid var(--surface-fold);
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
   padding: 1.75rem 2rem;
   box-shadow: var(--shadow-card);
@@ -14,22 +14,22 @@
 
 .score-meter-card.risk-critical {
   border-color: var(--risk-critical-border);
-  background: linear-gradient(135deg, rgba(245, 213, 211, 0.45) 0%, #FCFAF6 100%);
+  background: linear-gradient(135deg, rgba(255, 90, 54, 0.1) 0%, var(--bg-card) 55%);
 }
 
 .score-meter-card.risk-high {
   border-color: var(--risk-high-border);
-  background: linear-gradient(135deg, rgba(250, 223, 208, 0.45) 0%, #FCFAF6 100%);
+  background: linear-gradient(135deg, rgba(255, 159, 28, 0.1) 0%, var(--bg-card) 55%);
 }
 
 .score-meter-card.risk-elevated {
-  border-color: var(--risk-medium-border);
-  background: linear-gradient(135deg, rgba(251, 240, 207, 0.45) 0%, #FCFAF6 100%);
+  border-color: var(--risk-elevated-border);
+  background: linear-gradient(135deg, rgba(255, 214, 10, 0.08) 0%, var(--bg-card) 55%);
 }
 
 .score-meter-card.risk-low {
-  border-color: var(--risk-low-border);
-  background: linear-gradient(135deg, rgba(230, 240, 225, 0.45) 0%, #FCFAF6 100%);
+  border-color: var(--risk-safe-border);
+  background: linear-gradient(135deg, rgba(46, 229, 157, 0.08) 0%, var(--bg-card) 55%);
 }
 
 .gauge-section {
@@ -52,7 +52,7 @@
 
 .meter-bg-circle {
   fill: none;
-  stroke: var(--surface-fold);
+  stroke: var(--border-warm);
 }
 
 .meter-val-circle {
@@ -74,7 +74,7 @@
   font-size: 2.25rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--brand-cypress-ink);
+  color: var(--text-primary);
 }
 
 .meter-score-scale {
@@ -112,7 +112,7 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 800;
@@ -122,25 +122,25 @@
 .classification-badge.risk-critical {
   background: var(--risk-critical-bg);
   border: 1px solid var(--risk-critical-border);
-  color: var(--risk-critical-text);
+  color: var(--risk-critical);
 }
 
 .classification-badge.risk-high {
   background: var(--risk-high-bg);
   border: 1px solid var(--risk-high-border);
-  color: var(--risk-high-text);
+  color: var(--risk-high);
 }
 
 .classification-badge.risk-elevated {
-  background: var(--risk-medium-bg);
-  border: 1px solid var(--risk-medium-border);
-  color: var(--risk-medium-text);
+  background: var(--risk-elevated-bg);
+  border: 1px solid var(--risk-elevated-border);
+  color: var(--risk-elevated);
 }
 
 .classification-badge.risk-low {
-  background: var(--risk-low-bg);
-  border: 1px solid var(--risk-low-border);
-  color: var(--risk-low-text);
+  background: var(--risk-safe-bg);
+  border: 1px solid var(--risk-safe-border);
+  color: var(--risk-safe);
 }
 
 .badge-icon {
@@ -166,17 +166,17 @@
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
-  padding: 0.65rem 0.85rem;
-  background: var(--surface-parchment);
-  border: 1px solid var(--surface-fold);
+  padding: 0.7rem 0.9rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  font-size: 0.775rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
   line-height: 1.45;
 }
 
 .disclaimer-icon {
-  color: var(--brand-verdigris);
+  color: var(--accent-lime);
   display: flex;
   align-items: center;
   justify-content: center;
