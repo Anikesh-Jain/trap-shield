@@ -1,25 +1,28 @@
 .ts-lower-grid {
+  flex: 0.95;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: clamp(0.85rem, 1.5vw, 1.25rem);
+  align-items: stretch;
 }
 
 .ts-panel-card {
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-xl);
-  padding: clamp(0.85rem, 1.6vh, 1.3rem) 1.3rem;
+  padding: clamp(1rem, 2vh, 1.55rem) 1.4rem;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
 }
 
 .ts-panel-title {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: 1.14rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: clamp(0.55rem, 1.2vh, 0.95rem);
+  margin-bottom: clamp(0.65rem, 1.5vh, 1.15rem);
 }
 
 .ts-text-lime {
@@ -30,18 +33,18 @@
 .ts-features-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(0.45rem, 0.9vh, 0.7rem);
+  gap: clamp(0.55rem, 1.1vh, 0.85rem);
   flex: 1;
 }
 
 .ts-feature-tile {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: clamp(0.48rem, 1vh, 0.75rem) 0.75rem;
+  padding: clamp(0.55rem, 1.2vh, 0.9rem) 0.85rem;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 

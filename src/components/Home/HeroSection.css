@@ -1,9 +1,10 @@
 .ts-hero {
+  flex: 1.15;
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: 1.06fr 0.94fr;
   align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
-  padding: clamp(0.45rem, 1.4vh, 1.35rem) 0 clamp(0.65rem, 1.8vh, 1.65rem);
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+  padding: clamp(0.35rem, 1.2vh, 1.25rem) 0;
   position: relative;
 }
 
@@ -154,7 +155,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: clamp(200px, 28vh, 300px);
+  min-height: clamp(210px, 31vh, 360px);
 }
 
 .ts-shield-atmosphere {
@@ -170,8 +171,8 @@
   bottom: 10px;
   left: 50%;
   transform: translateX(-48%);
-  width: 200px;
-  height: 20px;
+  width: 210px;
+  height: 22px;
   background: radial-gradient(ellipse at center, rgba(198, 244, 50, 0.42) 0%, transparent 72%);
   filter: blur(8px);
   pointer-events: none;
@@ -180,8 +181,8 @@
 
 .ts-hero-shield-svg {
   width: 100%;
-  max-width: clamp(280px, 38vh, 430px);
-  max-height: clamp(200px, 28vh, 310px);
+  max-width: clamp(300px, 43vh, 490px);
+  max-height: clamp(210px, 31vh, 360px);
   height: auto;
   position: relative;
   z-index: 1;
