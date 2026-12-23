@@ -1,13 +1,6 @@
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Header, TrapShieldLogo } from './components/Header/Header.jsx';
-import { HeroSection } from './components/Home/HeroSection.jsx';
-import { ScannerCards } from './components/Home/ScannerCards.jsx';
-import { LowerDashboard } from './components/Home/LowerDashboard.jsx';
-import { ModeSelector } from './components/ModeSelector/ModeSelector.jsx';
-import { ScannerInput } from './components/ScannerInput/ScannerInput.jsx';
-import { ResultDisplay } from './components/ResultDisplay/ResultDisplay.jsx';
-import { EmptyState } from './components/EmptyState/EmptyState.jsx';
-import { ErrorState } from './components/ErrorState/ErrorState.jsx';
+import { CitizenDashboard } from './components/CitizenDashboard/CitizenDashboard.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import { api } from './api/client.js';
 import { analyze, ANALYSIS_TYPES } from './detection/index.js';
@@ -16,7 +9,6 @@ import './App.css';
 const AuthModal = lazy(() => import('./components/AuthModal/AuthModal.jsx').then((m) => ({ default: m.AuthModal })));
 const AccountModal = lazy(() => import('./components/AccountModal/AccountModal.jsx').then((m) => ({ default: m.AccountModal })));
 const PrivacyModal = lazy(() => import('./components/PrivacyModal/PrivacyModal.jsx').then((m) => ({ default: m.PrivacyModal })));
-const ScanHistory = lazy(() => import('./components/ScanHistory/ScanHistory.jsx').then((m) => ({ default: m.ScanHistory })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard/AdminDashboard.jsx').then((m) => ({ default: m.AdminDashboard })));
 
 export default function App() {
@@ -43,6 +35,8 @@ export default function App() {
 
   // Navigation & View State: 'home' | 'scan' | 'history' | 'admin'
   const [currentView, setCurrentView] = useState('home');
+  // Citizen Dashboard internal section ('overview' | 'scan' | 'history' | 'report' | 'awareness' | 'settings')
+  const [citizenSection, setCitizenSection] = useState('overview');
 
   // Scanner State
   const [activeMode, setActiveMode] = useState(ANALYSIS_TYPES.MESSAGE);
@@ -106,6 +100,7 @@ export default function App() {
     setActiveMode(mode);
     setValidationError('');
     setAnalysisError(null);
+    setCitizenSection('scan');
     setCurrentView('scan');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -150,6 +145,7 @@ export default function App() {
       ...prev,
       [mode]: scan,
     }));
+    setCitizenSection('scan');
     setCurrentView('scan');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -232,6 +228,9 @@ export default function App() {
         currentView={currentView}
         onNavigate={(view) => {
           setCurrentView(view);
+          if (view === 'home') setCitizenSection('overview');
+          if (view === 'scan') setCitizenSection('scan');
+          if (view === 'history') setCitizenSection('history');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onOpenAuth={handleOpenAuth}
@@ -243,130 +242,50 @@ export default function App() {
 
       <main className="main-content">
         <div className="content-container">
-          {/* VIEW 1: Home Dashboard (Reference Layout) */}
-          {currentView === 'home' && (
-            <div className="ts-home-stack">
-              <HeroSection
-                onStartScanning={() => {
-                  setCurrentView('scan');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                onLearnMore={() => setPrivacyModalOpen(true)}
-              />
-
-              <ScannerCards onSelectScanner={handleOpenScannerWithMode} />
-
-              <LowerDashboard
-                recentScans={recentScans}
-                isLoadingScans={isLoadingRecent}
-                isAuthenticated={isAuthenticated}
-                onViewAll={() => {
-                  if (isAuthenticated) {
-                    setCurrentView('history');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else {
-                    handleOpenAuth('login');
-                  }
-                }}
-                onOpenScan={handleInspectSavedScan}
-                onStartScanning={() => {
-                  setCurrentView('scan');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                onOpenAuth={handleOpenAuth}
-              />
-            </div>
+          {/* CITIZEN DASHBOARD (Overview, Scan Center, History, Report, Awareness, Settings) */}
+          {currentView !== 'admin' && (
+            <CitizenDashboard
+              activeSection={citizenSection}
+              onSelectSection={(sec) => {
+                setCitizenSection(sec);
+                if (sec === 'overview') setCurrentView('home');
+                else if (sec === 'scan') setCurrentView('scan');
+                else if (sec === 'history') setCurrentView('history');
+                else setCurrentView('home');
+              }}
+              activeMode={activeMode}
+              onSelectMode={handleSelectMode}
+              onOpenScannerWithMode={handleOpenScannerWithMode}
+              currentInput={currentInput}
+              currentResult={currentResult}
+              onInputChange={handleInputChange}
+              onAnalyze={handleAnalyze}
+              onClear={handleClear}
+              isLoading={isLoading}
+              validationError={validationError}
+              analysisError={analysisError}
+              recentScans={recentScans}
+              isLoadingRecent={isLoadingRecent}
+              onInspectSavedScan={handleInspectSavedScan}
+              onOpenAuth={handleOpenAuth}
+              onOpenPrivacy={() => setPrivacyModalOpen(true)}
+              theme={theme}
+              onToggleTheme={setTheme}
+            />
           )}
 
-          {/* VIEW 2: Interactive Scanner */}
-          {currentView === 'scan' && (
-            <div className="ts-scanner-workspace">
-              <section className="scanner-page-header">
-                <div>
-                  <h1 className="scanner-page-title">
-                    Threat <span className="ts-text-lime">Scanner</span>
-                  </h1>
-                  <p className="scanner-page-lead">
-                    Inspect suspicious messages, URLs, and recruitment offers with deterministic offline heuristics.
-                  </p>
-                </div>
-                <div className="retention-pill-indicator">
-                  {isAuthenticated ? (
-                    <span className="pill-authenticated">
-                      ● Active Examiner Session • 90-Day Archive
-                    </span>
-                  ) : (
-                    <span className="pill-guest">
-                      🔒 Guest Mode • Zero Data Retention
-                    </span>
-                  )}
-                </div>
-              </section>
-
-              <ModeSelector
-                activeMode={activeMode}
-                onSelectMode={handleSelectMode}
-              />
-
-              <ScannerInput
-                mode={activeMode}
-                value={currentInput}
-                onChange={handleInputChange}
-                onAnalyze={handleAnalyze}
-                onClear={handleClear}
-                isLoading={isLoading}
-                validationError={validationError}
-              />
-
-              {analysisError && (
-                <ErrorState
-                  error={analysisError}
-                  onReset={handleClear}
-                />
-              )}
-
-              {currentResult ? (
-                <div className="result-wrapper-with-badge">
-                  {currentResult.savedScanId ? (
-                    <div className="scan-saved-badge">
-                      <span>✓ Preserved in your personal scan archive (90-day auto-purge configured)</span>
-                    </div>
-                  ) : !isAuthenticated ? (
-                    <div className="scan-guest-badge">
-                      <span>🔒 Guest scan analyzed offline • Zero content persisted to database</span>
-                    </div>
-                  ) : null}
-                  <ResultDisplay result={currentResult} />
-                </div>
-              ) : (
-                <EmptyState mode={activeMode} />
-              )}
-            </div>
-          )}
-
-          {/* VIEW 3: Scan History (Registered Users) */}
-          {currentView === 'history' && (
-            <Suspense fallback={<div className="ts-view-loading">Loading archive…</div>}>
-              <ScanHistory
-                onOpenScan={handleInspectSavedScan}
-                onNewScan={() => {
-                  setCurrentView('scan');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-              />
-            </Suspense>
-          )}
-
-          {/* VIEW 4: Admin Dashboard (Authorized Only) */}
+          {/* ADMIN OPERATIONS PORTAL (Authorized Only) */}
           {currentView === 'admin' && (
             isAdmin ? (
               <Suspense fallback={<div className="ts-view-loading">Loading console…</div>}>
                 <AdminDashboard
                   onClose={() => {
+                    setCitizenSection('scan');
                     setCurrentView('scan');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   onReturnHome={() => {
+                    setCitizenSection('overview');
                     setCurrentView('home');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
@@ -378,7 +297,7 @@ export default function App() {
                 <span className="denied-icon">🛑</span>
                 <h2>Administrator Access Required</h2>
                 <p>You do not possess the required credentials to access the administrative console.</p>
-                <button className="scan-history-btn-primary" onClick={() => setCurrentView('home')}>
+                <button className="scan-history-btn-primary" onClick={() => { setCitizenSection('overview'); setCurrentView('home'); }}>
                   Return to Home
                 </button>
               </div>

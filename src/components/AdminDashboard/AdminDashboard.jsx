@@ -16,6 +16,7 @@ const SECTIONS = [
   { id: 'overview', label: 'Overview', accent: 'lime' },
   { id: 'users', label: 'User Management', accent: 'pink' },
   { id: 'scans', label: 'Scan Management', accent: 'yellow' },
+  { id: 'reports', label: 'Scam Reports', accent: 'orange' },
   { id: 'threatIntel', label: 'Threat Intelligence', accent: 'orange' },
   { id: 'engine', label: 'Detection Engine', accent: 'lime' },
   { id: 'security', label: 'Security Monitoring', accent: 'critical' },
@@ -48,6 +49,13 @@ function SectionIcon({ id }) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      );
+    case 'reports':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
         </svg>
       );
     case 'threatIntel':
@@ -149,6 +157,10 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
 
   // 8. System Health
   const [systemHealth, setSystemHealth] = useState(null);
+
+  // 9. Citizen Scam Reports
+  const [adminReports, setAdminReports] = useState([]);
+  const [reportStatusFilter, setReportStatusFilter] = useState('');
 
   const loadOverview = useCallback(async () => {
     setIsLoading(true);
@@ -294,6 +306,30 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
     }
   }, []);
 
+  const loadAdminReports = useCallback(async (status = reportStatusFilter) => {
+    setIsLoading(true);
+    setError('');
+    try {
+      const res = await api.admin.getReports({ page: 1, limit: 30, status });
+      setAdminReports(res.data.reports || []);
+    } catch (err) {
+      setError(err.message || 'Failed to load citizen scam reports.');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [reportStatusFilter]);
+
+  const handleUpdateReportStatus = async (reportId, nextStatus) => {
+    try {
+      await api.admin.updateReportStatus(reportId, { status: nextStatus });
+      setAdminReports((prev) => prev.map((r) => (r.id === reportId ? { ...r, status: nextStatus } : r)));
+      setActionMessage(`Report marked as ${nextStatus.replace(/_/g, ' ')}.`);
+      setTimeout(() => setActionMessage(''), 3500);
+    } catch (err) {
+      setError(err.message || 'Failed to update report status.');
+    }
+  };
+
   // Load section data on demand
   useEffect(() => {
     setError('');
@@ -304,6 +340,7 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
     if (activeSection === 'security') loadSecurityEvents();
     if (activeSection === 'audit') loadAuditLogs(1);
     if (activeSection === 'health') loadSystemHealth();
+    if (activeSection === 'reports') loadAdminReports();
   }, [
     activeSection,
     loadOverview,
@@ -313,6 +350,7 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
     loadSecurityEvents,
     loadAuditLogs,
     loadSystemHealth,
+    loadAdminReports,
   ]);
 
   const engineRules = useMemo(() => {
@@ -1062,6 +1100,81 @@ export function AdminDashboard({ onClose, onReturnHome, onOpenScanReport }) {
                 <button type="button" className="pagination-btn" disabled={auditPagination.page >= auditPagination.totalPages} onClick={() => loadAuditLogs(auditPagination.page + 1)}>
                   Next →
                 </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* SCAM REPORTS REVIEW */}
+        {activeSection === 'reports' && (
+          <div className="ops-section-body">
+            <div className="ops-filter-bar">
+              <select
+                className="ops-select"
+                value={reportStatusFilter}
+                onChange={(e) => {
+                  setReportStatusFilter(e.target.value);
+                  loadAdminReports(e.target.value);
+                }}
+              >
+                <option value="">All Report Statuses</option>
+                <option value="SUBMITTED">Submitted</option>
+                <option value="UNDER_REVIEW">Under Review</option>
+                <option value="VERIFIED">Verified</option>
+                <option value="DISMISSED">Dismissed</option>
+              </select>
+              <button type="button" className="ops-btn-primary" onClick={() => loadAdminReports()}>Refresh</button>
+            </div>
+
+            {isLoading && adminReports.length === 0 ? (
+              <div className="ops-loading">Loading citizen scam reports…</div>
+            ) : adminReports.length === 0 ? (
+              <div className="ops-empty-card">No citizen scam reports match the selected filter.</div>
+            ) : (
+              <div className="ops-table-wrap">
+                <table className="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Reporter</th>
+                      <th>Suspicious Content</th>
+                      <th>Status</th>
+                      <th>Submitted</th>
+                      <th style={{ textAlign: 'right' }}>Update Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {adminReports.map((r) => (
+                      <tr key={r.id}>
+                        <td><span className="history-type-tag">{r.category}</span></td>
+                        <td>{r.reporterEmail}</td>
+                        <td className="ops-payload-cell">
+                          {r.suspiciousContent?.slice(0, 68)}{r.suspiciousContent?.length > 68 ? '…' : ''}
+                          <div className="ops-rule-desc">{r.description?.slice(0, 80)}</div>
+                        </td>
+                        <td>
+                          <span className={`table-role-tag ${r.status === 'VERIFIED' ? 'tag-admin' : 'tag-user'}`}>
+                            {r.status}
+                          </span>
+                        </td>
+                        <td>{new Date(r.createdAt).toLocaleDateString()}</td>
+                        <td style={{ textAlign: 'right' }}>
+                          <div className="table-actions-group">
+                            <button type="button" className="table-btn-inspect" onClick={() => handleUpdateReportStatus(r.id, 'UNDER_REVIEW')}>
+                              Review
+                            </button>
+                            <button type="button" className="table-btn-status btn-activate" onClick={() => handleUpdateReportStatus(r.id, 'VERIFIED')}>
+                              Verify
+                            </button>
+                            <button type="button" className="table-btn-status btn-suspend" onClick={() => handleUpdateReportStatus(r.id, 'DISMISSED')}>
+                              Dismiss
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )}
           </div>

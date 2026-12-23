@@ -29,6 +29,7 @@ const adminAuditLogSchema = new mongoose.Schema(
         'REACTIVATE_USER',
         'VIEW_USER_SCANS',
         'VIEW_USERS_LIST',
+        'UPDATE_REPORT_STATUS',
         'SYSTEM_SEED_ADMIN',
       ],
       index: true,

@@ -87,3 +87,89 @@
   color: var(--text-primary);
   line-height: 1.45;
 }
+
+.contextual-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.contextual-guide-tile {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-warm);
+  border-left: 3px solid var(--accent-lime);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 0.95rem;
+}
+
+.contextual-guide-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-lime);
+  margin-bottom: 0.28rem;
+}
+
+.contextual-guide-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.recovery-guide-box {
+  margin-top: 1rem;
+  border: 1px solid var(--risk-high-border);
+  background: var(--risk-high-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.recovery-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--risk-high-text);
+  text-align: left;
+}
+
+.recovery-steps-list {
+  list-style: none;
+  padding: 0 0.95rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.recovery-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.recovery-bullet {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--risk-high);
+  color: #12110F;
+  font-weight: 800;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 680px) {
+  .contextual-guides-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,6 +11,7 @@ import { Scan } from '../models/Scan.js';
 import { ScanAudit } from '../models/ScanAudit.js';
 import { AdminAuditLog } from '../models/AdminAuditLog.js';
 import { SecurityEvent } from '../models/SecurityEvent.js';
+import { ScamReport, REPORT_STATUSES } from '../models/ScamReport.js';
 import { getDatabaseState } from '../config/db.js';
 import { env } from '../config/env.js';
 import { successResponse, errorResponse } from '../utils/apiResponse.js';
@@ -585,6 +586,105 @@ export async function getAdminSystemHealth(req, res, next) {
         },
       },
       'System health metrics retrieved successfully'
+    );
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function listAllReports(req, res, next) {
+  try {
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 20));
+    const skip = (page - 1) * limit;
+
+    const query = {};
+    if (req.query.status && REPORT_STATUSES.includes(req.query.status)) {
+      query.status = req.query.status;
+    }
+
+    const [reports, total] = await Promise.all([
+      ScamReport.find(query)
+        .populate('userId', 'email')
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      ScamReport.countDocuments(query),
+    ]);
+
+    return successResponse(
+      res,
+      {
+        reports: reports.map(r => ({
+          id: r._id.toString(),
+          reporterEmail: r.userId?.email || 'Unknown user',
+          category: r.category,
+          description: r.description,
+          suspiciousContent: r.suspiciousContent,
+          supportingEvidence: r.supportingEvidence,
+          status: r.status,
+          adminNotes: r.adminNotes || '',
+          createdAt: r.createdAt,
+        })),
+        pagination: {
+          page,
+          limit,
+          total,
+          totalPages: Math.ceil(total / limit) || 1,
+        },
+      },
+      'Citizen scam reports retrieved successfully'
+    );
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function updateReportStatus(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { status, adminNotes } = req.body || {};
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return errorResponse(res, 'Report not found', 404, 'REPORT_NOT_FOUND');
+    }
+
+    if (!status || !REPORT_STATUSES.includes(status)) {
+      return errorResponse(res, 'Invalid report status', 400, 'INVALID_REPORT_STATUS');
+    }
+
+    const report = await ScamReport.findById(id);
+    if (!report) {
+      return errorResponse(res, 'Report not found', 404, 'REPORT_NOT_FOUND');
+    }
+
+    const prevStatus = report.status;
+    report.status = status;
+    if (typeof adminNotes === 'string') {
+      report.adminNotes = adminNotes.trim().slice(0, 1000);
+    }
+    await report.save();
+
+    await AdminAuditLog.create({
+      adminId: req.user._id,
+      adminEmail: req.user.email,
+      action: 'UPDATE_REPORT_STATUS',
+      targetUserId: report.userId,
+      details: { reportId: report._id.toString(), prevStatus, newStatus: status },
+      ipAddress: req.ip,
+    });
+
+    return successResponse(
+      res,
+      {
+        report: {
+          id: report._id.toString(),
+          status: report.status,
+          adminNotes: report.adminNotes,
+        },
+      },
+      'Scam report status updated successfully'
     );
   } catch (err) {
     return next(err);

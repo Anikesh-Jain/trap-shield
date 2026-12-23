@@ -16,6 +16,8 @@ import {
   getSecurityEvents,
   getAuditLogs,
   getAdminSystemHealth,
+  listAllReports,
+  updateReportStatus,
 } from '../controllers/adminController.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
 
@@ -33,5 +35,7 @@ router.get('/threat-intel', getThreatIntelligence);
 router.get('/security-events', getSecurityEvents);
 router.get('/audit-logs', getAuditLogs);
 router.get('/system-health', getAdminSystemHealth);
+router.get('/reports', listAllReports);
+router.patch('/reports/:id/status', updateReportStatus);
 
 export default router;

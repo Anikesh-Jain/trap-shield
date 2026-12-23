@@ -8,6 +8,7 @@
  */
 
 import { Scan } from '../models/Scan.js';
+import { ScamReport } from '../models/ScamReport.js';
 import { successResponse, errorResponse } from '../utils/apiResponse.js';
 import mongoose from 'mongoose';
 
@@ -112,6 +113,76 @@ export async function deleteScanById(req, res, next) {
     }
 
     return successResponse(res, { id }, 'Scan record deleted successfully');
+  } catch (err) {
+    return next(err);
+  }
+}
+
+export async function getPersonalSafetySummary(req, res, next) {
+  try {
+    const userId = req.user._id;
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 29);
+    thirtyDaysAgo.setHours(0, 0, 0, 0);
+
+    const [
+      totalScans,
+      suspiciousScans,
+      highRiskScans,
+      reportsSubmitted,
+      byTypeRaw,
+      weeklyRaw,
+      monthlyCount,
+    ] = await Promise.all([
+      Scan.countDocuments({ userId }),
+      Scan.countDocuments({ userId, 'riskClassification.level': { $in: ['ELEVATED', 'MEDIUM', 'HIGH', 'CRITICAL'] } }),
+      Scan.countDocuments({ userId, 'riskClassification.level': { $in: ['HIGH', 'CRITICAL'] } }),
+      ScamReport.countDocuments({ userId }),
+      Scan.aggregate([
+        { $match: { userId } },
+        { $group: { _id: '$analysisType', count: { $sum: 1 } } },
+      ]),
+      Scan.aggregate([
+        { $match: { userId, createdAt: { $gte: sevenDaysAgo } } },
+        { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } }, count: { $sum: 1 } } },
+        { $sort: { _id: 1 } },
+      ]),
+      Scan.countDocuments({ userId, createdAt: { $gte: thirtyDaysAgo } }),
+    ]);
+
+    const weeklyMap = new Map(weeklyRaw.map(w => [w._id, w.count]));
+    const weeklyActivity = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(sevenDaysAgo);
+      d.setDate(d.getDate() + i);
+      const key = d.toISOString().slice(0, 10);
+      weeklyActivity.push({ date: key, count: weeklyMap.get(key) || 0 });
+    }
+
+    const scannerBreakdown = { MESSAGE: 0, URL: 0, JOB_OFFER: 0 };
+    byTypeRaw.forEach(item => {
+      if (item._id && scannerBreakdown[item._id] !== undefined) {
+        scannerBreakdown[item._id] = item.count;
+      }
+    });
+
+    return successResponse(
+      res,
+      {
+        totalScans,
+        suspiciousScans,
+        highRiskScans,
+        reportsSubmitted,
+        monthlyScanCount: monthlyCount,
+        weeklyActivity,
+        scannerBreakdown,
+      },
+      'Personal safety summary retrieved successfully'
+    );
   } catch (err) {
     return next(err);
   }

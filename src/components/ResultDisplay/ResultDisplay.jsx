@@ -52,10 +52,11 @@ export function ResultDisplay({ result }) {
       {/* 3. Highlighted Evidence Snippets */}
       <EvidenceViewer evidence={evidence} indicators={detectedIndicators} />
 
-      {/* 4. Actionable Defensive Protocols */}
+      {/* 4. Contextual Safe Action Guide */}
       <RecommendedActions
         actions={recommendedActions}
         riskLevel={riskClassification?.level}
+        indicators={detectedIndicators}
       />
 
       {/* Analysis Meta Footer */}

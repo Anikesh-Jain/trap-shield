@@ -77,12 +77,25 @@ export const api = {
   scan: {
     execute: ({ type, input }) =>
       apiRequest('/scan', { method: 'POST', body: { type, input } }),
+    getSummary: () =>
+      apiRequest('/scan/summary', { method: 'GET' }),
     getHistory: ({ page = 1, limit = 10 } = {}) =>
       apiRequest(`/scan/history?page=${page}&limit=${limit}`, { method: 'GET' }),
     getById: (id) =>
       apiRequest(`/scan/history/${id}`, { method: 'GET' }),
     deleteById: (id) =>
       apiRequest(`/scan/history/${id}`, { method: 'DELETE' }),
+  },
+
+  // Citizen Scam Reports
+  reports: {
+    submit: ({ category, description, suspiciousContent, supportingEvidence }) =>
+      apiRequest('/reports', {
+        method: 'POST',
+        body: { category, description, suspiciousContent, supportingEvidence },
+      }),
+    getMine: ({ page = 1, limit = 10 } = {}) =>
+      apiRequest(`/reports/mine?page=${page}&limit=${limit}`, { method: 'GET' }),
   },
 
   // Administrator Controls
@@ -125,6 +138,13 @@ export const api = {
     },
     getSystemHealth: () =>
       apiRequest('/admin/system-health', { method: 'GET' }),
+    getReports: ({ page = 1, limit = 20, status = '' } = {}) => {
+      const params = new URLSearchParams({ page: String(page), limit: String(limit) });
+      if (status) params.set('status', status);
+      return apiRequest(`/admin/reports?${params.toString()}`, { method: 'GET' });
+    },
+    updateReportStatus: (id, { status, adminNotes = '' }) =>
+      apiRequest(`/admin/reports/${id}/status`, { method: 'PATCH', body: { status, adminNotes } }),
   },
 
   // Privacy & Transparency
