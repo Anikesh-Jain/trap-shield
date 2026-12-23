@@ -7,16 +7,22 @@ const SAMPLE_PRESETS = {
     {
       label: 'Suspicious Phishing SMS',
       type: 'threat',
+      color: '#FF8A1F',
+      glowRgb: '255, 138, 31',
       text: 'FINAL WARNING: Your Chase account has been suspended due to suspicious activity. Action required immediately within 24 hours to prevent account closure: bit.ly/reactivate-chase-now',
     },
     {
       label: 'Legitimate Bank Alert',
       type: 'clean',
+      color: '#2EF2A0',
+      glowRgb: '46, 242, 160',
       text: 'Your checking account ending in 4921 was credited with $250.00 on Nov 24, 2026. Available balance: $1,420.50. Thank you for banking with Chase.',
     },
     {
       label: 'Tax Department Coercion',
       type: 'threat',
+      color: '#FFE234',
+      glowRgb: '255, 226, 52',
       text: 'Notice from Income Tax Department: An arrest warrant will be issued against you unless payment is made immediately. Contact tax officer urgently.',
     },
   ],
@@ -24,16 +30,22 @@ const SAMPLE_PRESETS = {
     {
       label: 'Brand Spoof Subdomain (XYZ)',
       type: 'threat',
+      color: '#FF5C5C',
+      glowRgb: '255, 92, 92',
       text: 'https://paypal.com.security-update.xyz/login/verify-identity',
     },
     {
       label: 'Raw IP Host with Port',
       type: 'threat',
+      color: '#FF4FA3',
+      glowRgb: '255, 79, 163',
       text: 'http://192.168.1.105:8080/secure/update-password',
     },
     {
       label: 'Legitimate Brand Domain',
       type: 'clean',
+      color: '#5CF25C',
+      glowRgb: '92, 242, 92',
       text: 'https://www.paypal.com/signin',
     },
   ],
@@ -41,16 +53,22 @@ const SAMPLE_PRESETS = {
     {
       label: 'Upfront Laptop Fee Scam',
       type: 'threat',
+      color: '#FFAE2B',
+      glowRgb: '255, 174, 43',
       text: 'Congratulations! You are selected without an interview for Data Entry Assistant. Please pay a refundable security deposit of ₹2,500 for laptop insurance before dispatch.',
     },
     {
       label: 'Telegram Video Task Scam',
       type: 'threat',
+      color: '#FF5C8A',
+      glowRgb: '255, 92, 138',
       text: 'Work from home and earn $500 daily liking YouTube videos for 1 hour a day. Contact our HR manager on Telegram @FastCashTasks to start immediately.',
     },
     {
       label: 'Legitimate Job Posting',
       type: 'clean',
+      color: '#22E5A0',
+      glowRgb: '34, 229, 160',
       text: `Frontend Software Engineer - Acme Corp
 Responsibilities: Build modern React web applications, write unit tests, and collaborate with product teams.
 Requirements: 2+ years JavaScript experience. Apply via careers@acmecorp.com.`,
@@ -125,18 +143,40 @@ export function ScannerInput({
       <div className="sample-presets-row">
         <span className="sample-presets-label">Exemplar Presets:</span>
         <div className="sample-chips">
-          {samples.map((sample, idx) => (
-            <button
-              key={idx}
-              type="button"
-              className={`sample-chip ${sample.type === 'clean' ? 'sample-clean' : 'sample-threat'}`}
-              onClick={() => onChange(sample.text)}
-              disabled={isLoading}
-            >
-              <span className="chip-dot" aria-hidden="true" />
-              <span>{sample.label}</span>
-            </button>
-          ))}
+          {samples.map((sample, idx) => {
+            const isSelected = value === sample.text;
+            return (
+              <button
+                key={idx}
+                type="button"
+                className={`sample-chip ${isSelected ? 'is-selected' : ''}`}
+                style={{
+                  '--preset-bg': sample.color,
+                  '--preset-glow-normal': `0 0 18px rgba(${sample.glowRgb}, 0.45)`,
+                  '--preset-glow-hover': `0 0 28px rgba(${sample.glowRgb}, 0.75)`,
+                }}
+                onClick={() => onChange(sample.text)}
+                disabled={isLoading}
+                aria-pressed={isSelected}
+              >
+                <span className="sample-chip-icon" aria-hidden="true">
+                  {sample.type === 'clean' ? (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                      <line x1="12" y1="9" x2="12" y2="13" />
+                      <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                  )}
+                </span>
+                <span>{sample.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
