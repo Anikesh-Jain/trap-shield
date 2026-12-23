@@ -1,11 +1,11 @@
 /**
  * TRAPSHIELD Header Component
  *
- * Matches the reference navigation bar:
- * - Rounded dark container with warm border
+ * Frosted-glass navigation bar with:
  * - Shield + Detective emblem and TRAPSHIELD wordmark on the left
- * - Home, Scan, History (authenticated), Admin (admin role) with lime-green active pill
- * - Profile avatar + dropdown on the right (or Sign In / Create Account for guests)
+ * - Home, Scan, History (authenticated), Admin (admin role) with animated lime active pill
+ * - Distinct Light / Dark Mode segmented toggle & dedicated Privacy Policy icon
+ * - Profile avatar + dropdown on the right (or Sign In / Sign Up for guests)
  */
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -21,7 +21,6 @@ export function TrapShieldLogo({ className = '' }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Outer Shield */}
       <path
         d="M18 2L4 7.5V18.5C4 27.6 10 34.8 18 38C26 34.8 32 27.6 32 18.5V7.5L18 2Z"
         fill="#161512"
@@ -29,7 +28,6 @@ export function TrapShieldLogo({ className = '' }) {
         strokeWidth="2.4"
         strokeLinejoin="round"
       />
-      {/* Detective Fedora Hat */}
       <path
         d="M12.5 16.5L14.3 11.2C14.6 10.4 15.4 10 16.2 10.2L18 10.7L19.8 10.2C20.6 10 21.4 10.4 21.7 11.2L23.5 16.5H12.5Z"
         fill="#C6F432"
@@ -38,7 +36,6 @@ export function TrapShieldLogo({ className = '' }) {
         d="M9.5 16.8C13.5 15.6 22.5 15.6 26.5 16.8C25.2 18 21.8 18.6 18 18.6C14.2 18.6 10.8 18 9.5 16.8Z"
         fill="#C6F432"
       />
-      {/* Sunglasses / Collar Emblem */}
       <path
         d="M12.2 21.5C12.2 20.6 13 20 13.9 20.2L17.2 21C17.7 21.1 18.3 21.1 18.8 21L22.1 20.2C23 20 23.8 20.6 23.8 21.5C23.6 24.4 21.2 26.6 18 26.6C14.8 26.6 12.4 24.4 12.2 21.5Z"
         fill="#C6F432"
@@ -47,7 +44,15 @@ export function TrapShieldLogo({ className = '' }) {
   );
 }
 
-export function Header({ currentView, onNavigate, onOpenAuth, onOpenAccount, onOpenPrivacy }) {
+export function Header({
+  currentView,
+  onNavigate,
+  onOpenAuth,
+  onOpenAccount,
+  onOpenPrivacy,
+  theme,
+  onToggleTheme,
+}) {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -172,18 +177,50 @@ export function Header({ currentView, onNavigate, onOpenAuth, onOpenAccount, onO
           )}
         </nav>
 
-        {/* Right: Utility & Profile / Auth */}
+        {/* Right: Theme Switcher, Privacy Policy Icon, Profile/Auth */}
         <div className="ts-header-right">
+          {/* Segmented Light / Dark Mode Switch */}
+          <div className="ts-theme-switcher" role="group" aria-label="Color Theme">
+            <button
+              type="button"
+              className={`ts-theme-btn ${theme === 'light' ? 'is-selected' : ''}`}
+              onClick={() => onToggleTheme('light')}
+              aria-pressed={theme === 'light'}
+              title="Light Mode"
+              aria-label="Light Mode"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={`ts-theme-btn ${theme === 'dark' ? 'is-selected' : ''}`}
+              onClick={() => onToggleTheme('dark')}
+              aria-pressed={theme === 'dark'}
+              title="Dark Mode"
+              aria-label="Dark Mode"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Distinct Privacy Policy Icon */}
           <button
             type="button"
-            className="ts-header-icon-btn"
+            className="ts-privacy-icon-btn"
             onClick={onOpenPrivacy}
-            title="Privacy Policy & Offline Guarantee"
-            aria-label="Privacy Policy & Offline Guarantee"
+            title="Privacy Policy & Data Retention"
+            aria-label="Privacy Policy & Data Retention"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <rect x="9" y="13" width="6" height="4" rx="1" />
+              <path d="M10.5 13v-1.2a1.5 1.5 0 0 1 3 0V13" />
             </svg>
           </button>
 
@@ -281,7 +318,6 @@ export function Header({ currentView, onNavigate, onOpenAuth, onOpenAccount, onO
             </div>
           )}
 
-          {/* Mobile Hamburger */}
           <button
             type="button"
             className="ts-mobile-menu-btn"

@@ -1,11 +1,39 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import './HeroSection.css';
 
 export function HeroSection({ onStartScanning, onLearnMore }) {
+  const visualRef = useRef(null);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 });
+
+  const handlePointerMove = (e) => {
+    if (!visualRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const rect = visualRef.current.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2; // -1 to 1
+
+    setTilt({
+      rx: (-ny * 7).toFixed(2),
+      ry: (nx * 9).toFixed(2),
+      tx: (nx * 8).toFixed(2),
+      ty: (ny * 6).toFixed(2),
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ rx: 0, ry: 0, tx: 0, ty: 0 });
+  };
+
   return (
-    <section className="ts-hero" aria-labelledby="hero-brand-heading">
+    <section
+      className="ts-hero"
+      aria-labelledby="hero-brand-heading"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
       {/* Left Content Column */}
-      <div className="ts-hero-content">
+      <div className="ts-hero-content ts-animate-enter ts-delay-1">
         <div className="ts-hero-badge">
           <span className="ts-hero-badge-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -60,128 +88,178 @@ export function HeroSection({ onStartScanning, onLearnMore }) {
         </div>
       </div>
 
-      {/* Right Futuristic Glowing Shield Illustration */}
-      <div className="ts-hero-visual" aria-hidden="true">
+      {/* Right 3D Futuristic Glowing Shield Illustration */}
+      <div
+        ref={visualRef}
+        className="ts-hero-visual ts-animate-enter ts-delay-2"
+        aria-hidden="true"
+        style={{
+          '--rx': `${tilt.rx}deg`,
+          '--ry': `${tilt.ry}deg`,
+          '--tx': `${tilt.tx}px`,
+          '--ty': `${tilt.ty}px`,
+        }}
+      >
+        {/* Gentle moving ambient light behind the shield */}
         <div className="ts-shield-atmosphere" />
         <div className="ts-shield-floor-glow" />
 
-        {/* Orbital Rings & Futuristic Shield SVG */}
-        <svg
-          className="ts-hero-shield-svg"
-          viewBox="0 0 520 400"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <radialGradient id="shieldCoreGlow" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stopColor="#C6F432" stopOpacity="0.22" />
-              <stop offset="60%" stopColor="#C6F432" stopOpacity="0.05" />
-              <stop offset="100%" stopColor="#12110F" stopOpacity="0" />
-            </radialGradient>
+        {/* Flowing Security Pulse Rings */}
+        <div className="ts-security-pulse-ring ts-pulse-ring-1" />
+        <div className="ts-security-pulse-ring ts-pulse-ring-2" />
 
-            <linearGradient id="shieldRimGrad" x1="160" y1="45" x2="360" y2="335" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#E4FF7A" />
-              <stop offset="45%" stopColor="#C6F432" />
-              <stop offset="100%" stopColor="#84B314" />
-            </linearGradient>
+        <div className="ts-shield-3d-stage">
+          <svg
+            className="ts-hero-shield-svg"
+            viewBox="0 0 520 400"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="shieldCoreGlow" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stopColor="#C6F432" stopOpacity="0.26" />
+                <stop offset="60%" stopColor="#C6F432" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#12110F" stopOpacity="0" />
+              </radialGradient>
 
-            <linearGradient id="shieldBodyGrad" x1="260" y1="55" x2="260" y2="330" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#26251F" />
-              <stop offset="50%" stopColor="#171612" />
-              <stop offset="100%" stopColor="#12110F" />
-            </linearGradient>
+              {/* 3D Extruded Metallic Rim */}
+              <linearGradient id="shieldExtrudeGrad" x1="165" y1="60" x2="365" y2="345" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#5D7317" />
+                <stop offset="50%" stopColor="#2B2E22" />
+                <stop offset="100%" stopColor="#161712" />
+              </linearGradient>
 
-            <linearGradient id="orbitGrad1" x1="40" y1="180" x2="480" y2="230" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#C6F432" stopOpacity="0.05" />
-              <stop offset="30%" stopColor="#C6F432" stopOpacity="0.85" />
-              <stop offset="65%" stopColor="#E4FF7A" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#C6F432" stopOpacity="0.08" />
-            </linearGradient>
+              <linearGradient id="shieldRimGrad" x1="160" y1="45" x2="360" y2="335" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#EAFF8F" />
+                <stop offset="40%" stopColor="#C6F432" />
+                <stop offset="100%" stopColor="#7DA810" />
+              </linearGradient>
 
-            <linearGradient id="orbitGrad2" x1="80" y1="260" x2="450" y2="120" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#C6F432" stopOpacity="0.05" />
-              <stop offset="50%" stopColor="#C6F432" stopOpacity="0.35" />
-              <stop offset="100%" stopColor="#C6F432" stopOpacity="0.05" />
-            </linearGradient>
+              {/* Brushed Obsidian Glass Surface */}
+              <linearGradient id="shieldBodyGrad" x1="175" y1="55" x2="355" y2="330" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#2E2D26" />
+                <stop offset="48%" stopColor="#191814" />
+                <stop offset="100%" stopColor="#100F0D" />
+              </linearGradient>
 
-            <filter id="limeGlowFilter" x="-25%" y="-25%" width="150%" height="150%">
-              <feGaussianBlur stdDeviation="7" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
+              {/* Specular Glass Sheen */}
+              <linearGradient id="glassSheenGrad" x1="165" y1="65" x2="305" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.16" />
+                <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.03" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+              </linearGradient>
 
-          {/* Ambient Core */}
-          <circle cx="265" cy="195" r="165" fill="url(#shieldCoreGlow)" />
+              <linearGradient id="orbitGrad1" x1="40" y1="180" x2="480" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#C6F432" stopOpacity="0.05" />
+                <stop offset="30%" stopColor="#C6F432" stopOpacity="0.88" />
+                <stop offset="65%" stopColor="#E4FF7A" stopOpacity="0.98" />
+                <stop offset="100%" stopColor="#C6F432" stopOpacity="0.08" />
+              </linearGradient>
 
-          {/* Back Orbital Arc */}
-          <ellipse
-            cx="265"
-            cy="195"
-            rx="215"
-            ry="68"
-            transform="rotate(-14 265 195)"
-            stroke="url(#orbitGrad2)"
-            strokeWidth="1.5"
-            strokeDasharray="6 6"
-          />
+              <linearGradient id="orbitGrad2" x1="80" y1="260" x2="450" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#C6F432" stopOpacity="0.05" />
+                <stop offset="50%" stopColor="#C6F432" stopOpacity="0.38" />
+                <stop offset="100%" stopColor="#C6F432" stopOpacity="0.05" />
+              </linearGradient>
 
-          {/* Main Shield Outer Glow Silhouette */}
-          <path
-            d="M265 52L166 90V182C166 254 208 310 265 338C322 310 364 254 364 182V90L265 52Z"
-            fill="url(#shieldBodyGrad)"
-            stroke="url(#shieldRimGrad)"
-            strokeWidth="7"
-            strokeLinejoin="round"
-            filter="url(#limeGlowFilter)"
-          />
+              <filter id="limeGlowFilter" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="6.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
 
-          {/* Inner Metallic Bevel */}
-          <path
-            d="M265 66L179 99V182C179 246 216 296 265 322C314 296 351 246 351 182V99L265 66Z"
-            fill="#141310"
-            stroke="#38362F"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
+            {/* Ambient Core */}
+            <circle cx="265" cy="195" r="168" fill="url(#shieldCoreGlow)" />
 
-          {/* Subtle Inner Facet Highlight */}
-          <path
-            d="M265 66L179 99V182C179 246 216 296 265 322V66Z"
-            fill="rgba(255,255,255,0.025)"
-          />
+            {/* Back Orbital Arc */}
+            <ellipse
+              cx="265"
+              cy="195"
+              rx="215"
+              ry="68"
+              transform="rotate(-14 265 195)"
+              stroke="url(#orbitGrad2)"
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+            />
 
-          {/* Center Detective / Spy Emblem */}
-          {/* Fedora Crown */}
-          <path
-            d="M227 170L241 128C243 122 250 119 256 121L265 124L274 121C280 119 287 122 289 128L303 170H227Z"
-            fill="url(#shieldRimGrad)"
-          />
-          {/* Fedora Brim */}
-          <path
-            d="M204 173C236 162 294 162 326 173C315 182 290 187 265 187C240 187 215 182 204 173Z"
-            fill="url(#shieldRimGrad)"
-          />
-          {/* Sunglasses / Mask */}
-          <path
-            d="M225 204C225 197 231 192 238 194L259 200C263 201 267 201 271 200L292 194C299 192 305 197 305 204C303 226 286 242 265 242C244 242 227 226 225 204Z"
-            fill="url(#shieldRimGrad)"
-          />
+            {/* 3D Depth Extrusion Shadow Plate */}
+            <path
+              d="M273 58L174 96V188C174 260 216 316 273 344C330 316 372 260 372 188V96L273 58Z"
+              fill="url(#shieldExtrudeGrad)"
+              stroke="#48453B"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
 
-          {/* Front Sweeping Orbital Ring */}
-          <path
-            d="M72 226C115 268 228 282 342 248C416 226 462 186 456 154"
-            stroke="url(#orbitGrad1)"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            filter="url(#limeGlowFilter)"
-          />
-          {/* Bright Orbital Node */}
-          <circle cx="152" cy="259" r="4.5" fill="#E4FF7A" filter="url(#limeGlowFilter)" />
-          <circle cx="395" cy="222" r="3" fill="#C6F432" />
-        </svg>
+            {/* Main Shield Outer Metallic Lime Rim */}
+            <path
+              d="M265 50L166 88V180C166 252 208 308 265 336C322 308 364 252 364 180V88L265 50Z"
+              fill="url(#shieldBodyGrad)"
+              stroke="url(#shieldRimGrad)"
+              strokeWidth="6.5"
+              strokeLinejoin="round"
+              filter="url(#limeGlowFilter)"
+            />
+
+            {/* Inner Metallic Bevel & Glass Plate */}
+            <path
+              d="M265 65L179 98V180C179 244 216 294 265 320C314 294 351 244 351 180V98L265 65Z"
+              fill="rgba(18, 17, 15, 0.88)"
+              stroke="rgba(198, 244, 50, 0.25)"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+
+            {/* Specular Glass Reflection Facet */}
+            <path
+              d="M265 65L179 98V180C179 210 187 238 201 262L332 91L265 65Z"
+              fill="url(#glassSheenGrad)"
+            />
+
+            {/* Illuminated Circuit / Security Trace Lines */}
+            <path
+              d="M198 112V178C198 228 226 268 265 292"
+              stroke="rgba(198, 244, 50, 0.22)"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M332 112V178C332 228 304 268 265 292"
+              stroke="rgba(198, 244, 50, 0.16)"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+
+            {/* Center 3D Detective / Spy Emblem */}
+            <path
+              d="M227 168L241 126C243 120 250 117 256 119L265 122L274 119C280 117 287 120 289 126L303 168H227Z"
+              fill="url(#shieldRimGrad)"
+            />
+            <path
+              d="M204 171C236 160 294 160 326 171C315 180 290 185 265 185C240 185 215 180 204 171Z"
+              fill="url(#shieldRimGrad)"
+            />
+            <path
+              d="M225 202C225 195 231 190 238 192L259 198C263 199 267 199 271 198L292 192C299 190 305 195 305 202C303 224 286 240 265 240C244 240 227 224 225 202Z"
+              fill="url(#shieldRimGrad)"
+            />
+
+            {/* Front Sweeping Orbital Ring */}
+            <path
+              d="M72 226C115 268 228 282 342 248C416 226 462 186 456 154"
+              stroke="url(#orbitGrad1)"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              filter="url(#limeGlowFilter)"
+            />
+            <circle cx="152" cy="259" r="4.5" fill="#E4FF7A" filter="url(#limeGlowFilter)" />
+            <circle cx="395" cy="222" r="3" fill="#C6F432" />
+          </svg>
+        </div>
 
         {/* Floating Threat Card 1: Suspicious Message */}
         <div className="ts-float-card ts-float-msg">

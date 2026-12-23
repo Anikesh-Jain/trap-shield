@@ -21,6 +21,25 @@ import './App.css';
 export default function App() {
   const { isAuthenticated, isAdmin } = useAuth();
 
+  // Theme State (Dark default, persisted in localStorage)
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('trapshield_theme');
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('trapshield_theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
   // Navigation & View State: 'home' | 'scan' | 'history' | 'admin'
   const [currentView, setCurrentView] = useState('home');
 
@@ -217,6 +236,8 @@ export default function App() {
         onOpenAuth={handleOpenAuth}
         onOpenAccount={() => setAccountModalOpen(true)}
         onOpenPrivacy={() => setPrivacyModalOpen(true)}
+        theme={theme}
+        onToggleTheme={setTheme}
       />
 
       <main className="main-content">
@@ -363,23 +384,12 @@ export default function App() {
             </span>
           </div>
 
-          <div className="footer-wave" aria-hidden="true">
-            <svg viewBox="0 0 420 26" fill="none" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="footerWaveGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#C6F432" stopOpacity="0" />
-                  <stop offset="25%" stopColor="#C6F432" stopOpacity="0.45" />
-                  <stop offset="65%" stopColor="#C6F432" stopOpacity="0.55" />
-                  <stop offset="100%" stopColor="#C6F432" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M0 13 C 90 4, 150 22, 220 13 C 290 4, 340 20, 420 13"
-                stroke="url(#footerWaveGrad)"
-                strokeWidth="1.5"
-                fill="none"
-              />
-            </svg>
+          <div className="footer-signal-track" aria-hidden="true">
+            <span className="footer-signal-node" />
+            <span className="footer-signal-line">
+              <span className="footer-signal-pulse" />
+            </span>
+            <span className="footer-signal-node" />
           </div>
 
           <div className="footer-right">

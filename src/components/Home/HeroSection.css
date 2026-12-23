@@ -21,6 +21,8 @@
   gap: 0.5rem;
   padding: 0.28rem 0.8rem 0.28rem 0.4rem;
   background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
@@ -91,7 +93,7 @@
   align-items: center;
   gap: 0.55rem;
   padding: clamp(0.58rem, 1.1vh, 0.78rem) 1.4rem;
-  background: var(--accent-lime);
+  background: var(--accent-lime-btn);
   color: var(--btn-text-dark);
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
@@ -128,6 +130,8 @@
   gap: 0.5rem;
   padding: clamp(0.58rem, 1.1vh, 0.78rem) 1.3rem;
   background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-warm);
   color: var(--text-primary);
   border-radius: var(--radius-pill);
@@ -149,21 +153,32 @@
   transform: translateY(-1px);
 }
 
-/* Right Visual Column */
+/* Right 3D Visual Column */
 .ts-hero-visual {
+  --rx: 0deg;
+  --ry: 0deg;
+  --tx: 0px;
+  --ty: 0px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: clamp(210px, 31vh, 360px);
+  perspective: 950px;
 }
 
 .ts-shield-atmosphere {
   position: absolute;
   inset: -8% -4%;
-  background: radial-gradient(circle at 54% 48%, rgba(198, 244, 50, 0.16) 0%, rgba(198, 244, 50, 0.04) 45%, transparent 72%);
+  background: radial-gradient(circle at 54% 48%, rgba(198, 244, 50, 0.18) 0%, rgba(198, 244, 50, 0.04) 45%, transparent 72%);
   pointer-events: none;
   z-index: 0;
+  animation: ambientLightDrift 8s ease-in-out infinite;
+}
+
+@keyframes ambientLightDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+  50% { transform: translate(-8px, 6px) scale(1.06); opacity: 1; }
 }
 
 .ts-shield-floor-glow {
@@ -179,34 +194,80 @@
   z-index: 0;
 }
 
+/* Flowing Security Pulse Rings */
+.ts-security-pulse-ring {
+  position: absolute;
+  width: clamp(180px, 24vh, 260px);
+  height: clamp(180px, 24vh, 260px);
+  border-radius: 50%;
+  border: 1px solid rgba(198, 244, 50, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  animation: securityPulseRing 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ts-pulse-ring-2 {
+  animation-delay: 2.1s;
+}
+
+@keyframes securityPulseRing {
+  0% {
+    transform: scale(0.68);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* 3D Parallax & Floating Stage */
+.ts-shield-3d-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translate3d(var(--tx), var(--ty), 0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+
 .ts-hero-shield-svg {
   width: 100%;
   max-width: clamp(300px, 43vh, 490px);
   max-height: clamp(210px, 31vh, 360px);
   height: auto;
-  position: relative;
-  z-index: 1;
+  animation: shieldFloat 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
 }
 
-/* Floating Threat Cards */
+@keyframes shieldFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Floating Threat Cards (Frosted Glass + Independent Motion + Parallax) */
 .ts-float-card {
   position: absolute;
-  width: 68px;
-  height: 58px;
-  background: rgba(28, 27, 24, 0.92);
+  width: 66px;
+  height: 56px;
+  background: var(--bg-card);
   border: 1px solid var(--border-warm);
+  border-top-color: var(--border-glass);
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-card);
   z-index: 2;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.25s ease-out;
 }
 
 .ts-float-icon {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   color: var(--text-primary);
 }
 
@@ -230,46 +291,43 @@
 }
 
 .ts-float-msg {
-  top: 22%;
+  top: 20%;
   left: 8%;
-  transform: rotate(-10deg);
-  animation: floatCardA 5.5s ease-in-out infinite;
+  animation: floatCardA 5.2s ease-in-out infinite;
 }
 
 .ts-float-link {
-  top: 28%;
+  top: 26%;
   right: 4%;
-  transform: rotate(11deg);
-  animation: floatCardB 6.2s ease-in-out infinite;
+  animation: floatCardB 6.4s ease-in-out infinite;
 }
 
 .ts-float-job {
-  bottom: 16%;
+  bottom: 14%;
   right: 11%;
-  transform: rotate(-6deg);
   animation: floatCardC 5.8s ease-in-out infinite;
 }
 
 @keyframes floatCardA {
-  0%, 100% { transform: rotate(-10deg) translateY(0); }
-  50% { transform: rotate(-10deg) translateY(-7px); }
+  0%, 100% { transform: rotate(-10deg) translate3d(calc(var(--tx) * 0.6), calc(var(--ty) * 0.6), 0); }
+  50% { transform: rotate(-7deg) translate3d(calc(var(--tx) * 0.6), calc(var(--ty) * 0.6 - 8px), 0); }
 }
 
 @keyframes floatCardB {
-  0%, 100% { transform: rotate(11deg) translateY(0); }
-  50% { transform: rotate(11deg) translateY(-8px); }
+  0%, 100% { transform: rotate(11deg) translate3d(calc(var(--tx) * 0.8), calc(var(--ty) * 0.8), 0); }
+  50% { transform: rotate(8deg) translate3d(calc(var(--tx) * 0.8), calc(var(--ty) * 0.8 - 9px), 0); }
 }
 
 @keyframes floatCardC {
-  0%, 100% { transform: rotate(-6deg) translateY(0); }
-  50% { transform: rotate(-6deg) translateY(6px); }
+  0%, 100% { transform: rotate(-6deg) translate3d(calc(var(--tx) * 0.5), calc(var(--ty) * 0.5), 0); }
+  50% { transform: rotate(-9deg) translate3d(calc(var(--tx) * 0.5), calc(var(--ty) * 0.5 + 7px), 0); }
 }
 
 @media (max-width: 960px) {
   .ts-hero {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
-    padding: 1.25rem 0 2rem;
+    gap: 2rem;
+    padding: 1.25rem 0 1.75rem;
   }
   .ts-hero-content {
     align-items: center;
@@ -279,22 +337,23 @@
     justify-content: center;
   }
   .ts-hero-visual {
-    min-height: 280px;
+    min-height: 260px;
   }
   .ts-hero-shield-svg {
-    max-width: 400px;
+    max-width: 390px;
+    max-height: 290px;
   }
 }
 
 @media (max-width: 540px) {
   .ts-float-card {
-    width: 54px;
-    height: 46px;
+    width: 52px;
+    height: 44px;
     border-radius: 11px;
   }
   .ts-float-icon {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
   }
   .ts-float-msg {
     left: 4%;

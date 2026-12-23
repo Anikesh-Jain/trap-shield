@@ -135,7 +135,7 @@ export function LowerDashboard({
   return (
     <section className="ts-lower-grid" aria-label="Platform Overview and Recent Scans">
       {/* Left Panel: Why Choose TRAPSHIELD? */}
-      <div className="ts-panel-card">
+      <div className="ts-panel-card ts-animate-enter ts-delay-6">
         <h2 className="ts-panel-title">
           Why Choose <span className="ts-text-lime">TRAPSHIELD?</span>
         </h2>
@@ -153,7 +153,7 @@ export function LowerDashboard({
       </div>
 
       {/* Right Panel: Recent Scans */}
-      <div className="ts-panel-card ts-recent-panel">
+      <div className="ts-panel-card ts-recent-panel ts-animate-enter ts-delay-7">
         <div className="ts-recent-header">
           <h2 className="ts-recent-title">
             <span className="ts-recent-title-icon" aria-hidden="true">

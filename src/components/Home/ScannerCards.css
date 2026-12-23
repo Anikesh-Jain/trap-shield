@@ -3,9 +3,15 @@
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(0.85rem, 1.5vw, 1.25rem);
   margin-bottom: 0;
+  perspective: 1000px;
 }
 
 .ts-scanner-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+
   position: relative;
   overflow: hidden;
   display: flex;
@@ -14,18 +20,40 @@
   gap: clamp(0.75rem, 1.6vh, 1.35rem);
   text-align: left;
   background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-warm);
+  border-top-color: var(--border-glass);
   border-radius: var(--radius-xl);
   padding: clamp(0.95rem, 1.9vh, 1.5rem) 1.35rem clamp(0.85rem, 1.7vh, 1.25rem);
   box-shadow: var(--shadow-card);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transform: perspective(850px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
 }
 
 .ts-scanner-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(198, 244, 50, 0.55);
-  background: #21201C;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(198, 244, 50, 0.14);
+  border-color: var(--accent-lime-border);
+  background: var(--bg-elevated);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 22px rgba(198, 244, 50, 0.14);
+}
+
+.ts-scanner-card:active {
+  transform: perspective(850px) scale(0.985);
+}
+
+/* Cursor-following radial light effect */
+.ts-card-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--mouse-x) var(--mouse-y), rgba(198, 244, 50, 0.14), transparent 70%);
+  transition: opacity 0.22s ease;
+  z-index: 0;
+}
+
+.ts-scanner-card:hover .ts-card-spotlight {
+  opacity: 1;
 }
 
 .ts-card-watermark {
@@ -34,15 +62,16 @@
   top: 10px;
   width: 112px;
   height: 112px;
-  color: rgba(255, 255, 255, 0.038);
+  color: var(--text-primary);
+  opacity: 0.04;
   transform: rotate(-10deg);
   pointer-events: none;
-  transition: color 0.2s ease, transform 0.25s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .ts-scanner-card:hover .ts-card-watermark {
-  color: rgba(198, 244, 50, 0.065);
-  transform: rotate(-6deg) scale(1.03);
+  opacity: 0.075;
+  transform: rotate(-5deg) scale(1.04);
 }
 
 .ts-card-watermark svg {
@@ -62,19 +91,19 @@
   width: clamp(46px, 5.8vh, 56px);
   height: clamp(46px, 5.8vh, 56px);
   border-radius: 13px;
-  background: rgba(198, 244, 50, 0.15);
-  border: 1px solid rgba(198, 244, 50, 0.22);
+  background: var(--accent-lime-dim);
+  border: 1px solid var(--accent-lime-border);
   color: var(--accent-lime);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
 
 .ts-scanner-card:hover .ts-card-icon-box {
-  background: rgba(198, 244, 50, 0.22);
-  transform: scale(1.03);
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 0 16px var(--accent-lime-glow);
 }
 
 .ts-card-icon-box svg {
@@ -106,7 +135,7 @@
   align-items: center;
   justify-content: space-between;
   padding-top: clamp(0.5rem, 1vh, 0.75rem);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-subtle);
   position: relative;
   z-index: 1;
 }
@@ -135,13 +164,13 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(198, 244, 50, 0.35);
-  background: rgba(198, 244, 50, 0.06);
+  border: 1px solid var(--accent-lime-border);
+  background: var(--accent-lime-dim);
   color: var(--accent-lime);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ts-card-arrow-circle svg {
@@ -150,9 +179,9 @@
 }
 
 .ts-scanner-card:hover .ts-card-arrow-circle {
-  background: var(--accent-lime);
+  background: var(--accent-lime-btn);
   color: var(--btn-text-dark);
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
 @media (max-width: 960px) {

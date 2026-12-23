@@ -79,15 +79,43 @@ const CARDS = [
 ];
 
 export function ScannerCards({ onSelectScanner }) {
+  const handlePointerMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const rx = (((y / rect.height) - 0.5) * -6).toFixed(2);
+      const ry = (((x / rect.width) - 0.5) * 6).toFixed(2);
+      card.style.setProperty('--tilt-x', `${rx}deg`);
+      card.style.setProperty('--tilt-y', `${ry}deg`);
+    }
+  };
+
+  const handlePointerLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+  };
+
   return (
     <section className="ts-scanner-cards-grid" aria-label="Threat Scanners">
-      {CARDS.map((card) => (
+      {CARDS.map((card, idx) => (
         <button
           key={card.type}
           type="button"
-          className="ts-scanner-card"
+          className={`ts-scanner-card ts-animate-enter ts-delay-${idx + 3}`}
           onClick={() => onSelectScanner(card.type)}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
         >
+          {/* Cursor-following spotlight */}
+          <span className="ts-card-spotlight" aria-hidden="true" />
+
           {/* Decorative Watermark */}
           <span className="ts-card-watermark" aria-hidden="true">
             {card.watermark}

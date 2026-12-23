@@ -8,13 +8,17 @@
 
 .ts-panel-card {
   background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-warm);
+  border-top-color: var(--border-glass);
   border-radius: var(--radius-xl);
   padding: clamp(1rem, 2vh, 1.55rem) 1.4rem;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: border-color 0.2s ease, background-color 0.25s ease;
 }
 
 .ts-panel-title {

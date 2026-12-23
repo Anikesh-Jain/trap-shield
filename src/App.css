@@ -4,7 +4,77 @@
   flex-direction: column;
   background-color: var(--bg-main);
   color: var(--text-primary);
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.28s ease, color 0.28s ease;
 }
+
+/* Subtle animated background security grid & particle drift */
+.app-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  animation: gridDrift 28s linear infinite;
+}
+
+.app-shell::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(circle at 20% 25%, rgba(198, 244, 50, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(198, 244, 50, 0.045) 0%, transparent 42%);
+  animation: ambientBackgroundShift 16s ease-in-out infinite alternate;
+}
+
+@keyframes gridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 56px 56px; }
+}
+
+@keyframes ambientBackgroundShift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-18px, 14px, 0); }
+}
+
+.main-content,
+.app-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Staggered Homepage Entrance Animations */
+@keyframes tsFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ts-animate-enter {
+  animation: tsFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ts-delay-1 { animation-delay: 0.04s; }
+.ts-delay-2 { animation-delay: 0.1s; }
+.ts-delay-3 { animation-delay: 0.16s; }
+.ts-delay-4 { animation-delay: 0.22s; }
+.ts-delay-5 { animation-delay: 0.28s; }
+.ts-delay-6 { animation-delay: 0.34s; }
+.ts-delay-7 { animation-delay: 0.4s; }
 
 .main-content {
   flex: 1;
@@ -139,7 +209,9 @@
 /* Footer */
 .app-footer {
   border-top: 1px solid var(--border-subtle);
-  background-color: #100F0D;
+  background-color: var(--bg-footer);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   padding: clamp(0.65rem, 1.2vh, 1rem) 1.25rem;
   margin-top: auto;
 }
@@ -177,17 +249,46 @@
   font-weight: 700;
 }
 
-.footer-wave {
+/* Flowing Security Signal Track */
+.footer-signal-track {
   flex: 1;
   max-width: 440px;
-  height: 24px;
   display: flex;
   align-items: center;
+  gap: 6px;
 }
 
-.footer-wave svg {
-  width: 100%;
+.footer-signal-node {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  box-shadow: 0 0 8px var(--accent-lime-glow);
+  flex-shrink: 0;
+}
+
+.footer-signal-line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-lime-border), var(--border-subtle), var(--accent-lime-border));
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.footer-signal-pulse {
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 32%;
   height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent-lime), transparent);
+  animation: footerSignalFlow 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes footerSignalFlow {
+  0% { left: -32%; }
+  100% { left: 100%; }
 }
 
 .footer-right {
@@ -211,11 +312,11 @@
 }
 
 .footer-privacy-btn:hover {
-  color: var(--accent-lime-hover);
+  opacity: 0.8;
 }
 
 @media (max-width: 820px) {
-  .footer-wave {
+  .footer-signal-track {
     display: none;
   }
   .footer-inner {
