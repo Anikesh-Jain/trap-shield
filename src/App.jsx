@@ -362,7 +362,10 @@ export default function App() {
             isAdmin ? (
               <Suspense fallback={<div className="ts-view-loading">Loading console…</div>}>
                 <AdminDashboard
-                  onClose={() => setCurrentView('home')}
+                  onClose={() => {
+                    setCurrentView('scan');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   onOpenScanReport={handleInspectSavedScan}
                 />
               </Suspense>

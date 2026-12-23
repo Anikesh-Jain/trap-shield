@@ -189,6 +189,32 @@ export async function updateUserStatus(req, res, next) {
   }
 }
 
+/**
+ * Aggregates scan counts across all detection engine risk levels
+ * (`LOW_INCONCLUSIVE`, `ELEVATED`, `HIGH`, `CRITICAL`) plus legacy `LOW`/`MEDIUM` labels.
+ *
+ * @param {Array<{ _id: string | null, count: number }>} aggregationRows
+ * @returns {{ LOW_INCONCLUSIVE: number, LOW: number, ELEVATED: number, MEDIUM: number, HIGH: number, CRITICAL: number }}
+ */
+export function buildRiskDistribution(aggregationRows = []) {
+  const riskLevels = {
+    LOW_INCONCLUSIVE: 0,
+    LOW: 0,
+    ELEVATED: 0,
+    MEDIUM: 0,
+    HIGH: 0,
+    CRITICAL: 0,
+  };
+
+  for (const item of aggregationRows) {
+    if (item?._id && riskLevels[item._id] !== undefined) {
+      riskLevels[item._id] += Number(item.count) || 0;
+    }
+  }
+
+  return riskLevels;
+}
+
 export async function getPlatformStats(req, res, next) {
   try {
     const [
@@ -209,18 +235,7 @@ export async function getPlatformStats(req, res, next) {
       ]),
     ]);
 
-    const riskLevels = {
-      LOW: 0,
-      MEDIUM: 0,
-      HIGH: 0,
-      CRITICAL: 0,
-    };
-
-    riskDistribution.forEach(item => {
-      if (item._id && riskLevels[item._id] !== undefined) {
-        riskLevels[item._id] = item.count;
-      }
-    });
+    const riskLevels = buildRiskDistribution(riskDistribution);
 
     return successResponse(
       res,
