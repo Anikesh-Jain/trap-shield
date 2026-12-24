@@ -23,6 +23,28 @@ export const DB_STATES = Object.freeze({
 
 let currentState = DB_STATES.DISCONNECTED;
 let lastError = null;
+let reconnectTimer = null;
+
+function clearReconnectTimer() {
+  if (reconnectTimer) {
+    clearTimeout(reconnectTimer);
+    reconnectTimer = null;
+  }
+}
+
+function scheduleReconnect() {
+  if (currentState === DB_STATES.DISCONNECTING || reconnectTimer) {
+    return;
+  }
+  reconnectTimer = setTimeout(() => {
+    reconnectTimer = null;
+    if (currentState !== DB_STATES.DISCONNECTING && mongoose.connection.readyState !== 1) {
+      logger.info('Attempting background MongoDB reconnection...');
+      connectDatabase().catch(() => {});
+    }
+  }, 15000);
+  if (reconnectTimer.unref) reconnectTimer.unref();
+}
 
 // Map Mongoose readyState numbers to our state string
 function mapReadyState(readyState) {
@@ -65,6 +87,7 @@ export async function connectDatabase() {
     mongoose.connection._hasTrapshieldListeners = true;
 
     mongoose.connection.on('connected', () => {
+      clearReconnectTimer();
       currentState = DB_STATES.CONNECTED;
       lastError = null;
       logger.info('MongoDB connection established successfully');
@@ -80,10 +103,12 @@ export async function connectDatabase() {
       if (currentState !== DB_STATES.DISCONNECTING) {
         currentState = DB_STATES.DEGRADED;
         logger.warn('MongoDB disconnected. Application running in degraded (in-memory/stateless) mode');
+        scheduleReconnect();
       }
     });
 
     mongoose.connection.on('reconnected', () => {
+      clearReconnectTimer();
       currentState = DB_STATES.CONNECTED;
       lastError = null;
       logger.info('MongoDB reconnected successfully');
@@ -92,10 +117,13 @@ export async function connectDatabase() {
 
   try {
     await mongoose.connect(env.MONGODB_URI, {
-      serverSelectionTimeoutMS: 5000,
-      connectTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 8000,
+      socketTimeoutMS: 20000,
+      heartbeatFrequencyMS: 10000,
       autoIndex: !env.IS_PRODUCTION,
     });
+    clearReconnectTimer();
     currentState = DB_STATES.CONNECTED;
     lastError = null;
     return true;
@@ -105,12 +133,14 @@ export async function connectDatabase() {
     logger.warn('Could not connect to MongoDB. Server will operate in stateless/degraded mode', {
       reason: err.message,
     });
+    scheduleReconnect();
     return false;
   }
 }
 
 export async function disconnectDatabase() {
   currentState = DB_STATES.DISCONNECTING;
+  clearReconnectTimer();
   try {
     await mongoose.disconnect();
     currentState = DB_STATES.DISCONNECTED;

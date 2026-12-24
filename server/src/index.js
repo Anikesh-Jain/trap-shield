@@ -11,19 +11,34 @@ import { logger } from './utils/logger.js';
 async function startServer() {
   logger.info('Starting TRAPSHIELD backend server...', {
     env: env.NODE_ENV,
+    nodeVersion: process.version,
     port: env.PORT,
-    clientOrigin: env.CLIENT_ORIGIN,
     allowedOrigins: env.CLIENT_ORIGINS,
   });
 
-  // Attempt database connection (gracefully degrades to stateless mode on failure)
-  await connectDatabase();
-
   const server = http.createServer(app);
 
-  server.listen(env.PORT, () => {
-    logger.info(`TRAPSHIELD API server listening on http://localhost:${env.PORT}`);
-    logger.info(`Health check available at http://localhost:${env.PORT}/api/v1/health`);
+  // Align keep-alive & header timeouts above Render's reverse-proxy idle timeout
+  // to prevent intermittent 502 Bad Gateway responses on reused connections.
+  server.keepAliveTimeout = 65000;
+  server.headersTimeout = 66000;
+
+  // Bind immediately to 0.0.0.0:PORT so Render's health check responds right away
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(env.PORT, '0.0.0.0', () => {
+      server.removeListener('error', reject);
+      logger.info(`TRAPSHIELD API server listening on 0.0.0.0:${env.PORT}`);
+      logger.info(`Health check available at /api/v1/health`);
+      resolve();
+    });
+  });
+
+  // Connect to MongoDB in the background (with automatic retry on transient failure)
+  connectDatabase().catch((err) => {
+    logger.warn('Initial MongoDB connection attempt failed; operating in degraded mode with retry', {
+      reason: err?.message,
+    });
   });
 
   // Graceful shutdown handlers
@@ -35,7 +50,6 @@ async function startServer() {
       process.exit(0);
     });
 
-    // Force shutdown if cleanup hangs
     setTimeout(() => {
       logger.error('Graceful shutdown timed out. Forcing process termination.');
       process.exit(1);
@@ -45,12 +59,19 @@ async function startServer() {
   process.on('SIGINT', () => gracefulShutdown('SIGINT'));
   process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
 
+  process.on('unhandledRejection', (reason) => {
+    logger.error('Unhandled Promise Rejection captured', reason instanceof Error ? reason : new Error(String(reason)));
+  });
+
+  process.on('uncaughtException', (err) => {
+    logger.error('Uncaught Exception captured', err);
+    gracefulShutdown('UNCAUGHT_EXCEPTION');
+  });
+
   return server;
 }
 
-// Only start when invoked directly as the main process
 startServer().catch((err) => {
   logger.error('Failed to initialize TRAPSHIELD backend', err);
   process.exit(1);
 });
-
